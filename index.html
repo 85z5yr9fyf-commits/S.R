@@ -319,6 +319,7 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
         <fieldset>
           <legend>Delivery</legend>
           <label class="opt"><input type="radio" name="dl" id="dlPost" value="PO" checked><span>Post it to me<small id="postSmall">Australia wide</small></span></label>
+          <label class="opt"><input type="radio" name="dl" id="dlFast" value="EX"><span>Fast delivery<small id="fastSmall">Sent express, so it arrives sooner</small></span></label>
           <label class="opt"><input type="radio" name="dl" id="dlChurch" value="CH"><span>Pick up at church<small>Free</small></span></label>
           <label class="opt"><input type="radio" name="dl" id="dlSchool" value="SC"><span>Pick up at school<small>Free</small></span></label>
           <label class="opt"><input type="radio" name="dl" id="dlOther" value="OT"><span>Somewhere else<small>Free. Message me and we'll sort out a spot.</small></span></label>
@@ -337,7 +338,7 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
     <div class="ft">
       <div class="sum"><span id="nShirts">0 shirts</span><span id="sub">$0</span></div>
       <div class="sum save" id="saveRow" hidden><span>Bundle saving</span><span id="saveAmt"></span></div>
-      <div class="sum" id="postRow" hidden><span>Postage</span><span id="postAmt"></span></div>
+      <div class="sum" id="postRow" hidden><span id="postLbl">Postage</span><span id="postAmt"></span></div>
       <div class="sum tot"><span>Total</span><span id="total">$0</span></div>
       <button class="btn solid" id="checkout">Send order request</button>
       <p class="small" id="ckNote"></p>
@@ -351,12 +352,13 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
 const CONFIG = {
   instagram: "s.r_orthodox_lamp_",
   email: "sebazz7397@gmail.com",
-  postage: 8,            // what Vistaprint charges you to post one order to a customer
+  postage: 10,            // standard postage, per order
+  express: 20,            // fast delivery, per order
   printPrices: { A3: 30 },          // art print price (all prints are A3)
   // Stripe links below are for shirt-only orders. Any order with a print goes as an order request.
   eta: "usually within about two weeks",   // how long a posted order takes to arrive
   // Stripe Payment Links, one per number of shirts. Leave "" to use order requests instead.
-  // Each link has two shipping rates in Stripe: "Postage" ($8) and "Pickup" ($0).
+  // Each link has three shipping rates in Stripe: "Postage" ($10), "Fast delivery" ($20) and "Pickup" ($0).
   stripe: {
     links:  { 1:"", 2:"", 3:"", 4:"" },
     post:   {}, pickup: {}    // optional: separate links for post or pickup override "links"
@@ -378,8 +380,6 @@ const P=[
   text:"Christ crucified beneath the title INRI, between two crosses, as the storm breaks over Golgotha. Framed by a wooden arch with light pouring around it, engraved in fine lines."}
 ];
 const PR=[
- {id:"PGP",slug:"print-good-shepherd-painted",name:"Good Shepherd",style:"Painted icon",sizes:["A3"],
-  text:"My hand written icon of Christ the Good Shepherd, in acrylic with gold leaf, on a deep red border. Printed in full colour from a photo of the original panel."},
  {id:"PGD",slug:"print-good-shepherd-digital",name:"Good Shepherd",style:"Digital icon",sizes:["A3"],
   text:"The digital version of the Good Shepherd icon, written in Procreate, with the Coptic title in red against a golden sky."},
  {id:"PCR",slug:"print-cross",name:"The Cross",style:"Digital painting",sizes:["A3"],
@@ -400,7 +400,7 @@ try{bag=JSON.parse(localStorage.getItem("ol-bag3")||"[]").filter(x=>findP(x.k,x.
 const saveBag=()=>{try{localStorage.setItem("ol-bag3",JSON.stringify(bag))}catch(e){}};
 
 /* fill settings into the page */
-$("postLine").textContent=`Postage is a flat ${money(CONFIG.postage)} per order, however many shirts and prints are in it.`;
+$("postLine").textContent=`Postage is a flat ${money(CONFIG.postage)} per order, however many shirts and prints are in it. Need it sooner? Fast delivery is ${money(CONFIG.express)}.`;
 $("etaText").textContent=`The printer posts it straight to your door, ${CONFIG.eta}.`;
 $("etaFaq").textContent=`Your order is sent to print once it's paid, and it ${CONFIG.eta.replace(/^usually/,"usually arrives")}. I'll message you if anything holds it up.`;
 $("printFrom").textContent=money(Math.min(...Object.values(CONFIG.printPrices)));
@@ -488,7 +488,9 @@ const printsN=()=>bag.filter(x=>x.k==="p").reduce((a,x)=>a+x.q,0);
 const printsTotal=()=>bag.filter(x=>x.k==="p").reduce((a,x)=>a+x.q*CONFIG.printPrices[x.size],0);
 const count=()=>shirtsN()+printsN();
 const deliv=()=>document.querySelector('input[name=dl]:checked').value;
-const isPost=()=>deliv()==="PO";
+const isPost=()=>deliv()==="PO"||deliv()==="EX";
+const shipFee=()=>deliv()==="EX"?CONFIG.express:deliv()==="PO"?CONFIG.postage:0;
+const shipName=()=>deliv()==="EX"?"Fast delivery":"Postage";
 const linkFor=()=>printsN()?"":(((CONFIG.stripe[isPost()?"post":"pickup"]||{})[shirtsN()])||((CONFIG.stripe.links||{})[shirtsN()])||"");
 const label=x=>{const p=findP(x.k,x.id);return x.k==="p"?`${p.name} print (${p.style.toLowerCase()}), ${x.size}`:`${p.name} shirt, ${COLS[x.col].toLowerCase()}, ${FITS[x.fit].toLowerCase()} ${x.size}`};
 function render(){
@@ -499,14 +501,15 @@ function render(){
     <div class="q"><button data-dec="${i}" aria-label="One less">−</button><span>${x.q}</span><button data-inc="${i}" aria-label="One more">+</button></div>
    </div>`}).join(""):`<div class="empty">Your bag is empty. Choose a shirt or a print to begin.</div>`;
   $("checkoutBits").style.display=n?"":"none";
-  const full=ns*35+printsTotal(),price=priceFor(ns)+printsTotal(),post=isPost()&&n?CONFIG.postage:0,link=linkFor();
+  const full=ns*35+printsTotal(),price=priceFor(ns)+printsTotal(),post=n?shipFee():0,link=linkFor();
   const parts=[];if(ns)parts.push(ns+(ns===1?" shirt":" shirts"));if(printsN())parts.push(printsN()+(printsN()===1?" print":" prints"));
   $("nShirts").textContent=parts.join(", ")||"0 items";$("sub").textContent=money(full);
   $("saveRow").hidden=!(full-price);$("saveAmt").textContent="−"+money(full-price);
-  $("postRow").hidden=!post;$("postAmt").textContent=money(post);
+  $("postRow").hidden=!post;$("postAmt").textContent=money(post);$("postLbl").textContent=shipName();
   $("total").textContent=money(price+post);
   $("postSmall").textContent=`Australia wide, ${money(CONFIG.postage)} per order`;
-  $("payNote").textContent=link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${isPost()?"Postage and enter your address":"Pickup"} so it matches your order.`:
+  $("fastSmall").textContent=`Sent express so it arrives sooner, ${money(CONFIG.express)} per order`;
+  $("payNote").textContent=link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${isPost()?shipName()+" and enter your address":"Pickup"} so it matches your order.`:
     (isPost()?"Once I confirm your order I'll send you PayID details. Your order is sent to print as soon as it's paid.":
               "Pay by PayID or cash before your order is printed. I'll message you when it's ready to collect.");
   $("checkout").disabled=!n;$("checkout").style.opacity=n?1:.5;
@@ -523,12 +526,12 @@ $("items").addEventListener("click",e=>{
 document.querySelectorAll('input[name=dl]').forEach(r=>r.addEventListener("change",render));
 
 const orderCode=()=>(bag.flatMap(x=>Array(x.q).fill(x.k==="p"?"P"+x.id.slice(1)+"-"+x.size:x.id+"-"+x.col.toUpperCase()+x.fit.toUpperCase()+"-"+x.size)).join("_")+"_"+deliv()).slice(0,200);
-const DL={PO:"Post it to me",CH:"Pick up at church",SC:"Pick up at school",OT:"Pick up somewhere else (we'll arrange)"};
+const DL={PO:"Post it to me",EX:"Fast delivery",CH:"Pick up at church",SC:"Pick up at school",OT:"Pick up somewhere else (we'll arrange)"};
 function orderSummary(){
-  const post=isPost()?CONFIG.postage:0;
+  const post=shipFee();
   const lines=bag.map(x=>`${x.q} × ${label(x)}`);
   return ["The Orthodox Lamp order",...lines,"",`Delivery: ${DL[deliv()]}`,
-    `Total: ${money(priceFor(shirtsN())+printsTotal()+post)}${post?" including "+money(post)+" postage":""}`,
+    `Total: ${money(priceFor(shirtsN())+printsTotal()+post)}${post?" including "+money(post)+(deliv()==="EX"?" fast delivery":" postage"):""}`,
     `Name: ${$("cName").value.trim()}`,`Contact: ${$("cContact").value.trim()}`,
     isPost()?"Postal address: (please add)":"",`Order code: ${orderCode()}`].filter(Boolean).join("\n");
 }
