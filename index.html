@@ -356,10 +356,10 @@ const CONFIG = {
   // Stripe links below are for shirt-only orders. Any order with a print goes as an order request.
   eta: "usually within about two weeks",   // how long a posted order takes to arrive
   // Stripe Payment Links, one per number of shirts. Leave "" to use order requests instead.
-  // "post" links include postage in the price and collect an address. "pickup" links don't.
+  // Each link has two shipping rates in Stripe: "Postage" ($8) and "Pickup" ($0).
   stripe: {
-    post:   { 1:"", 2:"", 3:"", 4:"" },
-    pickup: { 1:"", 2:"", 3:"", 4:"" }
+    links:  { 1:"", 2:"", 3:"", 4:"" },
+    post:   {}, pickup: {}    // optional: separate links for post or pickup override "links"
   }
 };
 /* =================================================== */
@@ -489,7 +489,7 @@ const printsTotal=()=>bag.filter(x=>x.k==="p").reduce((a,x)=>a+x.q*CONFIG.printP
 const count=()=>shirtsN()+printsN();
 const deliv=()=>document.querySelector('input[name=dl]:checked').value;
 const isPost=()=>deliv()==="PO";
-const linkFor=()=>printsN()?"":(((CONFIG.stripe[isPost()?"post":"pickup"]||{})[shirtsN()])||"");
+const linkFor=()=>printsN()?"":(((CONFIG.stripe[isPost()?"post":"pickup"]||{})[shirtsN()])||((CONFIG.stripe.links||{})[shirtsN()])||"");
 const label=x=>{const p=findP(x.k,x.id);return x.k==="p"?`${p.name} print (${p.style.toLowerCase()}), ${x.size}`:`${p.name} shirt, ${COLS[x.col].toLowerCase()}, ${FITS[x.fit].toLowerCase()} ${x.size}`};
 function render(){
   const n=count(),ns=shirtsN();$("bagCount").textContent=n;
@@ -506,7 +506,7 @@ function render(){
   $("postRow").hidden=!post;$("postAmt").textContent=money(post);
   $("total").textContent=money(price+post);
   $("postSmall").textContent=`Australia wide, ${money(CONFIG.postage)} per order`;
-  $("payNote").textContent=link?"You'll pay securely by card, Apple Pay or Google Pay.":
+  $("payNote").textContent=link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${isPost()?"Postage and enter your address":"Pickup"} so it matches your order.`:
     (isPost()?"Once I confirm your order I'll send you PayID details. Your order is sent to print as soon as it's paid.":
               "Pay by PayID or cash before your order is printed. I'll message you when it's ready to collect.");
   $("checkout").disabled=!n;$("checkout").style.opacity=n?1:.5;
