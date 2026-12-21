@@ -308,6 +308,9 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
 .sum[hidden]{display:none}
 .sum.tot{font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--gl)}
 .save{color:var(--gold)}
+#payBox{display:none;margin-top:1rem;background:#fff;border-radius:8px;min-height:120px;overflow:hidden}
+#payBox.on{display:block}
+#thanks .in{padding:1.4rem}
 #orderBox{display:none;margin-top:1rem;padding:1rem;border:1px dashed var(--gd);border-radius:8px;background:var(--bg)}
 #orderBox pre{white-space:pre-wrap;font:16px/1.5 'EB Garamond',Georgia,serif;margin:.5rem 0}
 .empty{padding:2rem 0;color:var(--mu);font-style:italic}
@@ -336,6 +339,7 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
         <button class="btn solid" id="copyOrder" style="width:100%">Copy order</button>
         <p class="small" id="sendHow" style="margin-top:.6rem"></p>
       </div>
+      <div id="payBox"></div>
     </div>
     <div class="ft">
       <div class="sum"><span id="nShirts">0 shirts</span><span id="sub">$0</span></div>
@@ -345,6 +349,13 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
       <button class="btn solid" id="checkout">Send order request</button>
       <p class="small" id="ckNote"></p>
     </div>
+  </div>
+</dialog>
+
+<dialog id="thanks" aria-labelledby="thTitle">
+  <div class="in">
+    <div class="hd"><h3 id="thTitle">Thank you</h3><button class="cl" id="thClose" aria-label="Close">×</button></div>
+    <div class="bd"><p id="thText">Your payment went through. I'll be in touch soon about your order.</p></div>
   </div>
 </dialog>
 
@@ -361,6 +372,9 @@ const CONFIG = {
   eta: "usually within about two weeks",   // how long a posted order takes to arrive
   // Stripe Payment Links, one per number of shirts. Leave "" to use order requests instead.
   // Each link has three shipping rates in Stripe: "Postage" ($10), "Fast delivery" ($20) and "Pickup" ($0).
+  // Card checkout inside the site (Cloudflare Worker + Stripe). Both must be set to switch it on.
+  checkoutApi: "",   // the Worker address, e.g. "https://orthodox-lamp-checkout.yourname.workers.dev"
+  stripePk: "",      // Stripe publishable key (starts pk_live_). Safe to be public.
   stripe: {
     links:  { 1:"https://buy.stripe.com/cNi9AV6Ji5eD1rO8KE5sA00", 2:"https://buy.stripe.com/bJe8wR1oYayXdaw2mg5sA01", 3:"https://buy.stripe.com/eVqaEZd7GayX4E01ic5sA02", 4:"https://buy.stripe.com/8x214p7NmbD1b2oaSM5sA03" },
     post:   {}, pickup: {}    // optional: separate links for post or pickup override "links"
@@ -494,6 +508,7 @@ const deliv=()=>document.querySelector('input[name=dl]:checked').value;
 const isPost=()=>deliv()==="PO"||deliv()==="EX";
 const shipFee=()=>deliv()==="EX"?CONFIG.express:deliv()==="PO"?CONFIG.postage:0;
 const shipName=()=>deliv()==="EX"?"Fast delivery":"Postage";
+const embedOn=()=>!!(CONFIG.checkoutApi&&CONFIG.stripePk);
 const linkFor=()=>printsN()?"":(((CONFIG.stripe[isPost()?"post":"pickup"]||{})[shirtsN()])||((CONFIG.stripe.links||{})[shirtsN()])||"");
 const label=x=>{const p=findP(x.k,x.id);return x.k==="p"?`${p.name} print (${p.style.toLowerCase()}), ${x.size}`:`${p.name} shirt, ${COLS[x.col].toLowerCase()}, ${FITS[x.fit].toLowerCase()} ${x.size}`};
 function render(){
@@ -504,7 +519,7 @@ function render(){
     <div class="q"><button data-dec="${i}" aria-label="One less">−</button><span>${x.q}</span><button data-inc="${i}" aria-label="One more">+</button></div>
    </div>`}).join(""):`<div class="empty">Your bag is empty. Choose a shirt or a print to begin.</div>`;
   $("checkoutBits").style.display=n?"":"none";
-  const full=ns*35+printsTotal(),price=priceFor(ns)+printsTotal(),post=n?shipFee():0,link=linkFor();
+  const full=ns*35+printsTotal(),price=priceFor(ns)+printsTotal(),post=n?shipFee():0,link=embedOn()?"embed":linkFor();
   const parts=[];if(ns)parts.push(ns+(ns===1?" shirt":" shirts"));if(printsN())parts.push(printsN()+(printsN()===1?" print":" prints"));
   $("nShirts").textContent=parts.join(", ")||"0 items";$("sub").textContent=money(full);
   $("saveRow").hidden=!(full-price);$("saveAmt").textContent="−"+money(full-price);
@@ -512,13 +527,14 @@ function render(){
   $("total").textContent=money(price+post);
   $("postSmall").textContent=`Australia wide, ${money(CONFIG.postage)} per order`;
   $("fastSmall").textContent=`Sent express, usually about a week sooner, ${money(CONFIG.express)} per order`;
-  $("payNote").textContent=link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${isPost()?shipName()+" and enter your address":"Pickup"} so it matches your order.`:
+  $("payNote").textContent=link==="embed"?(isPost()?"You'll pay securely by card, Apple Pay or Google Pay, right here. Add your postal address at checkout.":"You'll pay securely by card, Apple Pay or Google Pay, right here. I'll message you when it's ready to collect."):link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${isPost()?shipName()+" and enter your address":"Pickup"} so it matches your order.`:
     (isPost()?"Once I confirm your order I'll send you PayID details. Your order is sent to print as soon as it's paid.":
               "Pay by PayID or cash before your order is printed. I'll message you when it's ready to collect.");
   $("checkout").disabled=!n;$("checkout").style.opacity=n?1:.5;
   $("checkout").textContent=link?"Pay "+money(price+post)+" securely":"Send order request";
   $("ckNote").textContent="";
   $("orderBox").style.display="none";
+  closePay();
 }
 $("items").addEventListener("click",e=>{
   const d=e.target.closest("[data-dec]"),i=e.target.closest("[data-inc]");
@@ -538,8 +554,36 @@ function orderSummary(){
     `Name: ${$("cName").value.trim()}`,`Contact: ${$("cContact").value.trim()}`,
     isPost()?"Postal address: (please add)":"",`Order code: ${orderCode()}`].filter(Boolean).join("\n");
 }
-$("checkout").onclick=()=>{
+let embedded=null;
+function closePay(){if(embedded){try{embedded.destroy()}catch(e){}embedded=null}const pb=$("payBox");pb.classList.remove("on");pb.innerHTML=""}
+function loadStripe(){return window.Stripe?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://js.stripe.com/v3/";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function payHere(){
+  const btn=$("checkout");btn.disabled=true;const was=btn.textContent;btn.textContent="Opening secure checkout…";
+  try{
+    const r=await fetch(CONFIG.checkoutApi.replace(/\/$/,"")+"/session",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({items:bag.map(x=>({k:x.k,id:x.id,col:x.col,fit:x.fit,size:x.size,q:x.q})),delivery:deliv(),name:$("cName").value.trim(),contact:$("cContact").value.trim()})});
+    const d=await r.json();if(!r.ok||!d.clientSecret)throw new Error(d.error||"Checkout failed");
+    await loadStripe();
+    closePay();
+    embedded=await Stripe(CONFIG.stripePk).initEmbeddedCheckout({fetchClientSecret:async()=>d.clientSecret});
+    $("payBox").classList.add("on");embedded.mount("#payBox");
+    $("payBox").scrollIntoView({behavior:"smooth",block:"start"});
+    btn.textContent="Complete your payment below";
+    return true;
+  }catch(e){
+    btn.disabled=false;btn.textContent=was;
+    $("ckNote").textContent=(e&&e.message&&!/fetch|network/i.test(e.message)?e.message:"Card checkout couldn't open here.")+" Please tap the button again to continue another way.";
+    return false;
+  }
+}
+$("checkout").onclick=async()=>{
   const n=count();if(!n)return;
+  if(embedOn()){
+    if(!$("cName").value.trim()||!$("cContact").value.trim()){$("ckNote").textContent="Please add your name and a way to message you, so I can sort out your order.";$("cName").focus();return}
+    $("ckNote").textContent="";
+    if(await payHere())return;
+    const msg=$("ckNote").textContent;CONFIG.checkoutApi="";render();$("ckNote").textContent=msg;return;
+  }
   const link=linkFor();
   if(link){location.href=link+(link.includes("?")?"&":"?")+"client_reference_id="+encodeURIComponent(orderCode());return}
   if(!$("cName").value.trim()||!$("cContact").value.trim()){$("ckNote").textContent="Please add your name and a way to message you, so I can confirm your order.";$("cName").focus();return}
@@ -558,6 +602,21 @@ $("copyOrder").onclick=async()=>{
   setTimeout(()=>$("copyOrder").textContent="Copy order",2500);
 };
 render();
+$("thClose").onclick=()=>$("thanks").close();
+bagDlg.addEventListener("close",closePay);
+{
+  const sid=new URLSearchParams(location.search).get("paid");
+  if(sid){
+    history.replaceState(null,"",location.pathname+location.hash);
+    const done=(ok,email)=>{
+      if(ok){bag=[];saveBag();render();$("thText").textContent="Your payment went through. "+(email?"A receipt is on its way to "+email+". ":"")+"I'll send your order to print and be in touch soon."}
+      else{$("thTitle").textContent="Payment not finished";$("thText").textContent="Your payment didn't go through, so nothing was charged. Your bag is still saved if you'd like to try again."}
+      $("thanks").showModal();
+    };
+    if(CONFIG.checkoutApi)fetch(CONFIG.checkoutApi.replace(/\/$/,"")+"/status?session_id="+encodeURIComponent(sid)).then(r=>r.json()).then(d=>done(d.status==="complete",d.email)).catch(()=>done(true));
+    else done(true);
+  }
+}
 }
 </script>
 </body>
