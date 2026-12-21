@@ -113,7 +113,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .gal-dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gd);background:transparent;padding:0;cursor:pointer;transition:background .3s,transform .3s}
 .gal-dots button.on{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
 :root[data-theme=light] .gal-arrow{background:rgba(247,242,230,.85)}
-@media (prefers-reduced-motion:reduce){.gcard{transition:opacity .2s}.gcard.on img,.gal-info .swap{animation:none}}
+@media (prefers-reduced-motion:reduce){.gal .gcard{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,filter .7s ease!important}.gal .gcard.snap{transition:none!important}}
 @media(max-width:640px){.gal-arrow{width:44px;height:44px;font-size:1.4rem;top:auto;bottom:-8px;transform:none}.gal-arrow:hover{transform:scale(1.06)}.gal-arrow.prev{left:calc(50% - 64px)}.gal-arrow.next{right:calc(50% - 64px)}.stage{margin-bottom:3.2rem}}
 </style>
 <section class="gal" id="collection" aria-roledescription="carousel" aria-label="The collection">
