@@ -93,7 +93,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .gal-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;color:var(--gl)}
 .stage{position:relative;height:clamp(380px,60vw,600px);perspective:1500px;outline:none;touch-action:pan-y;user-select:none}
 .ring{position:absolute;inset:0;transform-style:preserve-3d}
-.gcard{position:absolute;left:50%;top:46%;width:clamp(220px,32vw,380px);aspect-ratio:3/4;margin:0;transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .6s,filter .6s;cursor:pointer;will-change:transform}
+.gcard{position:absolute;left:50%;top:46%;width:clamp(220px,32vw,380px);aspect-ratio:3/4;margin:0;transition:transform .95s cubic-bezier(.22,1,.36,1),opacity .7s ease,filter .9s ease;cursor:pointer;will-change:transform,opacity;backface-visibility:hidden}
+.gcard.snap{transition:none!important}
+.gcard.on img{animation:galFloat 6s ease-in-out infinite}
+@keyframes galFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.gal-info .swap{animation:galText .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes galText{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .gcard img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;border:1px solid rgba(201,168,76,.3);box-shadow:0 28px 60px rgba(0,0,0,.65);-webkit-box-reflect:below 8px linear-gradient(transparent 72%,rgba(255,255,255,.14));pointer-events:none}
 .gcard.on img{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 30px 80px rgba(0,0,0,.75),0 0 70px rgba(201,168,76,.28)}
 .gal-arrow{position:absolute;top:46%;transform:translateY(-50%);z-index:5;width:54px;height:54px;border-radius:50%;border:1px solid var(--gd);background:rgba(13,13,13,.72);color:var(--gl);font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s}
@@ -108,7 +113,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .gal-dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gd);background:transparent;padding:0;cursor:pointer;transition:background .3s,transform .3s}
 .gal-dots button.on{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
 :root[data-theme=light] .gal-arrow{background:rgba(247,242,230,.85)}
-@media (prefers-reduced-motion:reduce){.gcard{transition:opacity .2s}}
+@media (prefers-reduced-motion:reduce){.gcard{transition:opacity .2s}.gcard.on img,.gal-info .swap{animation:none}}
 @media(max-width:640px){.gal-arrow{width:44px;height:44px;font-size:1.4rem;top:auto;bottom:-8px;transform:none}.gal-arrow:hover{transform:scale(1.06)}.gal-arrow.prev{left:calc(50% - 64px)}.gal-arrow.next{right:calc(50% - 64px)}.stage{margin-bottom:3.2rem}}
 </style>
 <section class="gal" id="collection" aria-roledescription="carousel" aria-label="The collection">
@@ -119,8 +124,8 @@ button{font:inherit;cursor:pointer;color:inherit}
     <button class="gal-arrow next" id="galNext" aria-label="Next icon">&#8250;</button>
   </div>
   <div class="gal-info" aria-live="polite">
-    <h3 id="galName"></h3>
-    <p id="galCap"></p>
+    <div id="galText"><h3 id="galName"></h3>
+    <p id="galCap"></p></div>
     <div class="gal-btns"><button class="btn solid" id="galShirt" data-k="s">See the shirt</button><button class="btn" id="galPrint" data-k="p">A3 print</button></div>
     <div class="gal-dots" id="galDots"></div>
   </div>
@@ -658,19 +663,34 @@ render();
   ring.innerHTML=GAL.map((g,i)=>`<figure class="gcard" data-i="${i}"><img src="${g.img}" alt="${esc(g.name)} icon by S.R." loading="${i<2?"eager":"lazy"}" draggable="false"></figure>`).join("");
   dots.innerHTML=GAL.map((g,i)=>`<button data-i="${i}" aria-label="Show ${esc(g.name)}"></button>`).join("");
   const cards=[...ring.children],dotEls=[...dots.children];
-  function layout(){
+  const pos=new Array(n).fill(null);
+  function place(c,d,narrow){
+    const a=Math.abs(d);
+    const x=d*(narrow?62:68),z=-a*(narrow?180:280),ry=-d*(narrow?34:40),sc=a?.86:1;
+    c.style.transform=`translate(-50%,-50%) translateX(${x}%) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;
+    c.style.opacity=a>1?0:1;c.style.filter=a?"brightness(.5) saturate(.85)":"none";
+    c.style.zIndex=10-Math.round(a);c.style.pointerEvents=a>1?"none":"auto";
+  }
+  function layout(first){
     const narrow=innerWidth<640;
     cards.forEach((c,i)=>{
       let d=i-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;
-      const a=Math.abs(d),hide=a>1||(a===1&&false);
-      const x=d*(narrow?62:68),z=-a*(narrow?180:280),ry=-d*(narrow?34:40),sc=a?.86:1;
-      c.style.transform=`translate(-50%,-50%) translateX(${x}%) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;
-      c.style.opacity=a>1?0:1;c.style.filter=a?"brightness(.5) saturate(.85)":"none";
-      c.style.zIndex=10-a;c.style.pointerEvents=a>1?"none":"auto";
+      const old=pos[i];
+      if(!first&&old!==null&&Math.abs(d-old)>1){
+        // this card wraps round the back: jump it while hidden, then slide in from its own side
+        c.classList.add("snap");
+        place(c,Math.abs(d)<=1?d+(d<0?-1:1):d,narrow);
+        void c.offsetWidth;c.classList.remove("snap");
+      }
+      if(first)c.classList.add("snap");
+      place(c,d,narrow);
+      if(first){void c.offsetWidth;c.classList.remove("snap")}
+      pos[i]=d;
       c.classList.toggle("on",d===0);c.setAttribute("aria-hidden",d!==0);
     });
     dotEls.forEach((b,i)=>b.classList.toggle("on",i===cur));
     const g=GAL[cur];$("galName").textContent=g.name;$("galCap").textContent=g.cap;
+    const t=$("galText");t.classList.remove("swap");void t.offsetWidth;t.classList.add("swap");
     $("galShirt").dataset.open=g.s;$("galPrint").dataset.open=g.p;
   }
   const go=k=>{cur=(k%n+n)%n;layout()};
@@ -681,8 +701,8 @@ render();
   let sx=null,swiped=false;
   $("stage").addEventListener("pointerdown",e=>{sx=e.clientX});
   $("stage").addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;setTimeout(()=>swiped=false,350);go(cur+(dx<0?1:-1))}});
-  addEventListener("resize",layout);
-  layout();
+  addEventListener("resize",()=>layout(true));
+  layout(true);
 }
 $("thClose").onclick=()=>$("thanks").close();
 bagDlg.addEventListener("close",closePay);
