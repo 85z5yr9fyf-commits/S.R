@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Orthodox Lamp shirts</title>
-<meta name="claude:search" content="A small online shop selling hand written Coptic icon t-shirts in black or white and men's and women's fits, and full colour art prints of the original icons: the Good Shepherd, the Cross, the Theotokos and the Crucifixion, each with a three bar wooden cross on the chest. Shoppers pick a design and size, add shirts to a bag with automatic bundle pricing, and choose postage or pickup. Dark background with gold Garamond lettering and an oil lamp emblem, like an old prayer book.">
+<meta name="claude:search" content="A small online shop selling hand written Coptic icon t-shirts in black or white and men's and women's fits, and full colour art prints of the original icons: the Good Shepherd, the Cross, the Theotokos and the Crucifixion, each with a three bar wooden cross on the chest. Shoppers pick a design and size, add shirts to a bag with automatic bundle pricing, and choose standard or fast delivery. Dark background with gold Garamond lettering and an oil lamp emblem, like an old prayer book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -186,13 +186,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 <section id="how">
   <div class="sec-head"><h2 class="sec-title">How it works</h2></div>
   <div class="steps">
-    <div class="step"><div class="num">i</div><h3>Choose your shirt</h3><p>Pick your designs and sizes, and tell me whether to post it or have it ready to pick up.</p></div>
+    <div class="step"><div class="num">i</div><h3>Choose your shirt</h3><p>Pick your designs and sizes, and choose standard or fast delivery.</p></div>
     <div class="step"><div class="num">ii</div><h3>It's printed for you</h3><p>Once your order is paid, your shirt is sent to print. Nothing sits in a warehouse.</p></div>
     <div class="step"><div class="num">iii</div><h3>It comes to you</h3><p id="etaText">The printer posts it straight to your door, usually within about two weeks.</p></div>
   </div>
   <div class="deliv">
     <div><h3>Posted anywhere in Australia</h3><p id="postLine">Postage is a flat $12 per order, however many shirts are in it.</p></div>
-    <div><h3>Or pick up from me</h3><p>Collect it from me at church or at school. Want to pick it up somewhere else? Message me and we'll work something out.</p></div>
+    <div><h3>Need it sooner?</h3><p id="fastLine">Fast delivery is sent express and usually arrives about a week sooner.</p></div>
   </div>
 </section>
 
@@ -323,11 +323,8 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
       <div id="checkoutBits">
         <fieldset>
           <legend>Delivery</legend>
-          <label class="opt"><input type="radio" name="dl" id="dlPost" value="PO" checked><span>Post it to me<small id="postSmall">Australia wide</small></span></label>
+          <label class="opt"><input type="radio" name="dl" id="dlPost" value="PO" checked><span>Standard delivery<small id="postSmall">Australia wide</small></span></label>
           <label class="opt"><input type="radio" name="dl" id="dlFast" value="EX"><span>Fast delivery<small id="fastSmall">Sent express, usually about a week sooner</small></span></label>
-          <label class="opt"><input type="radio" name="dl" id="dlChurch" value="CH"><span>Pick up at church<small>Free</small></span></label>
-          <label class="opt"><input type="radio" name="dl" id="dlSchool" value="SC"><span>Pick up at school<small>Free</small></span></label>
-          <label class="opt"><input type="radio" name="dl" id="dlOther" value="OT"><span>Somewhere else<small>Free. Message me and we'll sort out a spot.</small></span></label>
         </fieldset>
         <p class="small" id="payNote" style="margin-top:.8rem"></p>
         <label class="fld">Your name<input id="cName" autocomplete="name"></label>
@@ -371,7 +368,7 @@ const CONFIG = {
   // Stripe links below are for shirt-only orders. Any order with a print goes as an order request.
   eta: "usually within about two weeks",   // how long a posted order takes to arrive
   // Stripe Payment Links, one per number of shirts. Leave "" to use order requests instead.
-  // Each link has three shipping rates in Stripe: "Postage" ($10), "Fast delivery" ($20) and "Pickup" ($0).
+  // Each link has two shipping rates in Stripe: "Postage" ($10) and "Fast delivery" ($20).
   // Card checkout inside the site (Cloudflare Worker + Stripe). Both must be set to switch it on.
   checkoutApi: "https://orthodox-lamp-checkout.sebazz7397.workers.dev",   // the Worker address, e.g. "https://orthodox-lamp-checkout.yourname.workers.dev"
   stripePk: "pk_live_51Unvk8Pt0FWQS5vI1EgkK2Iv4nS3JUR9eK5zqHYlXA89OBzSCQ1qcZWE0SaUdk9KrW3TLk0xFm9Ipr1WHGDWYnnK00y89AynEH",      // Stripe publishable key (starts pk_live_). Safe to be public.
@@ -417,14 +414,15 @@ try{bag=JSON.parse(localStorage.getItem("ol-bag3")||"[]").filter(x=>findP(x.k,x.
 const saveBag=()=>{try{localStorage.setItem("ol-bag3",JSON.stringify(bag))}catch(e){}};
 
 /* fill settings into the page */
-$("postLine").textContent=`Postage is a flat ${money(CONFIG.postage)} per order, however many shirts and prints are in it. Need it sooner? Fast delivery is ${money(CONFIG.express)} and usually arrives about a week sooner.`;
+$("postLine").textContent=`Postage is a flat ${money(CONFIG.postage)} per order, however many shirts and prints are in it.`;
+$("fastLine").textContent=`Fast delivery is ${money(CONFIG.express)} per order. It's sent express and usually arrives about a week sooner.`;
 $("etaText").textContent=`The printer posts it straight to your door, ${CONFIG.eta}.`;
 $("etaFaq").textContent=`Your order is sent to print once it's paid, and it ${CONFIG.eta.replace(/^usually/,"usually arrives")}. I'll message you if anything holds it up.`;
 $("printFrom").textContent=money(Math.min(...Object.values(CONFIG.printPrices)));
 const contactBits=[];
 if(CONFIG.instagram) contactBits.push(`Instagram <a href="https://instagram.com/${encodeURIComponent(CONFIG.instagram)}">@${esc(CONFIG.instagram)}</a>`);
 if(CONFIG.email) contactBits.push(`email <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
-$("contactText").innerHTML=contactBits.length?"Questions? Message me on "+contactBits.join(" or ")+".":"Questions? Ask me at church or school.";
+$("contactText").innerHTML=contactBits.length?"Questions? Message me on "+contactBits.join(" or ")+".":"Questions? Message me any time.";
 if(!CONFIG.instagram&&CONFIG.email) $("contactText").innerHTML=`Questions? Email me at <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.`;
 
 /* cards */
@@ -527,9 +525,9 @@ function render(){
   $("total").textContent=money(price+post);
   $("postSmall").textContent=`Australia wide, ${money(CONFIG.postage)} per order`;
   $("fastSmall").textContent=`Sent express, usually about a week sooner, ${money(CONFIG.express)} per order`;
-  $("payNote").textContent=link==="embed"?(isPost()?"You'll pay securely by card, Apple Pay or Google Pay, right here. Add your postal address at checkout.":"You'll pay securely by card, Apple Pay or Google Pay, right here. I'll message you when it's ready to collect."):link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${isPost()?shipName()+" and enter your address":"Pickup"} so it matches your order.`:
-    (isPost()?"Once I confirm your order I'll send you PayID details. Your order is sent to print as soon as it's paid.":
-              "Pay by PayID or cash before your order is printed. I'll message you when it's ready to collect.");
+  $("payNote").textContent=link==="embed"?"You'll pay securely by card, Apple Pay or Google Pay, right here. Add your postal address at checkout.":
+    link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${shipName()} and enter your address so it matches your order.`:
+    "Once I confirm your order I'll send you PayID details. Your order is sent to print as soon as it's paid.";
   $("checkout").disabled=!n;$("checkout").style.opacity=n?1:.5;
   $("checkout").textContent=link?"Pay "+money(price+post)+" securely":"Send order request";
   $("ckNote").textContent="";
@@ -545,7 +543,7 @@ $("items").addEventListener("click",e=>{
 document.querySelectorAll('input[name=dl]').forEach(r=>r.addEventListener("change",render));
 
 const orderCode=()=>(bag.flatMap(x=>Array(x.q).fill(x.k==="p"?"P"+x.id.slice(1)+"-"+x.size:x.id+"-"+x.col.toUpperCase()+x.fit.toUpperCase()+"-"+x.size)).join("_")+"_"+deliv()).slice(0,200);
-const DL={PO:"Post it to me",EX:"Fast delivery",CH:"Pick up at church",SC:"Pick up at school",OT:"Pick up somewhere else (we'll arrange)"};
+const DL={PO:"Standard delivery",EX:"Fast delivery"};
 function orderSummary(){
   const post=shipFee();
   const lines=bag.map(x=>`${x.q} × ${label(x)}`);

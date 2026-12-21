@@ -15,9 +15,6 @@ const SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
 const DELIVERY = {
   PO: { label: "Post", ship: { name: "Postage", cents: 1000 } },
   EX: { label: "Fast delivery", ship: { name: "Fast delivery", cents: 2000 } },
-  CH: { label: "Pick up at church" },
-  SC: { label: "Pick up at school" },
-  OT: { label: "Pick up somewhere else (arrange by message)" },
 };
 const TIER = [0, 3500, 6500, 9000, 12000]; // 1 to 4 shirts, in cents
 const PRINT_CENTS = 3000;
@@ -156,8 +153,6 @@ async function createSession(req, env, origin) {
         fixed_amount: { amount: delivery.ship.cents, currency: "aud" },
       },
     }];
-  } else {
-    params.billing_address_collection = "auto";
   }
 
   try {
