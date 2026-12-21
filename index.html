@@ -373,7 +373,7 @@ const CONFIG = {
   // Stripe Payment Links, one per number of shirts. Leave "" to use order requests instead.
   // Each link has three shipping rates in Stripe: "Postage" ($10), "Fast delivery" ($20) and "Pickup" ($0).
   // Card checkout inside the site (Cloudflare Worker + Stripe). Both must be set to switch it on.
-  checkoutApi: "",   // the Worker address, e.g. "https://orthodox-lamp-checkout.yourname.workers.dev"
+  checkoutApi: "https://orthodox-lamp-checkout.sebazz7397.workers.dev",   // the Worker address, e.g. "https://orthodox-lamp-checkout.yourname.workers.dev"
   stripePk: "",      // Stripe publishable key (starts pk_live_). Safe to be public.
   stripe: {
     links:  { 1:"https://buy.stripe.com/cNi9AV6Ji5eD1rO8KE5sA00", 2:"https://buy.stripe.com/bJe8wR1oYayXdaw2mg5sA01", 3:"https://buy.stripe.com/eVqaEZd7GayX4E01ic5sA02", 4:"https://buy.stripe.com/8x214p7NmbD1b2oaSM5sA03" },
