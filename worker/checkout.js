@@ -3,9 +3,11 @@
 // Prices are worked out here, so nobody can change them from the browser.
 
 const ALLOWED_ORIGINS = [
+  "https://orthodoxlamp.com",
+  "https://www.orthodoxlamp.com",
   "https://85z5yr9fyf-commits.github.io",
 ];
-const SITE = "https://85z5yr9fyf-commits.github.io/S.R/";
+const SITE = "https://orthodoxlamp.com/";
 
 const SHIRTS = { GSW: "Good Shepherd", CRS: "The Cross", THE: "Theotokos", CRU: "Crucifixion" };
 const PRINTS = { PGD: "Good Shepherd (digital icon)", PCR: "The Cross", PTH: "Theotokos", PCU: "Crucifixion" };
