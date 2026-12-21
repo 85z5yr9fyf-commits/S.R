@@ -721,5 +721,61 @@ bagDlg.addEventListener("close",closePay);
 }
 }
 </script>
+
+<style id="rich">
+/* Richer colour: warm blacks, metallic gold, a touch of icon red and lapis */
+:root{--bg:#0b0906;--bg2:#15110a;--bg3:#1c160d;--br:#33291a;--tx:#efe5cd;--mu:#c2b087;--red:#8f2a20;--lapis:#1d3557;
+ --metal:linear-gradient(120deg,#fbe9ad 0%,#e3c26b 28%,#b98d34 52%,#f3d98e 74%,#c99a3e 100%);
+ --metalbtn:linear-gradient(180deg,#f4dc90 0%,#d9b45a 45%,#b48a32 100%)}
+body{background:
+ radial-gradient(70% 55% at 85% 8%,rgba(143,42,32,.16),transparent 70%),
+ radial-gradient(60% 50% at 8% 60%,rgba(29,53,87,.20),transparent 70%),
+ radial-gradient(130% 90% at 50% -15%,rgba(214,176,90,.16),transparent 55%),
+ radial-gradient(120% 75% at 50% 116%,rgba(170,128,40,.14),transparent 55%),var(--bg);background-attachment:fixed}
+/* metallic gold headings */
+.hero h1,.gal-head h2,.gal-info h3,.sec-title,.card h3,.tier .p,.card .price,.step .num,footer .f1,.pd h3,.topline .t1{
+ background:var(--metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
+.hero p::first-letter{color:#f0cf74}
+/* top bar and sticky nav */
+.topbar{background:linear-gradient(90deg,rgba(143,42,32,.22),rgba(11,9,6,.95) 30%,rgba(11,9,6,.95) 70%,rgba(29,53,87,.28));border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#b98d34,transparent) 1}
+.snav{background:rgba(11,9,6,.82);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(214,176,90,.55),transparent) 1}
+.snav a:hover{background:rgba(214,176,90,.1)}
+/* hero */
+.hero{background:radial-gradient(ellipse 50% 80% at 72% 45%,rgba(214,176,90,.22),transparent 65%),radial-gradient(ellipse 45% 70% at 15% 40%,rgba(143,42,32,.18),transparent 70%),linear-gradient(180deg,#100c07,var(--bg));border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(214,176,90,.5),transparent) 1}
+.pair img{border-color:rgba(214,176,90,.55);box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 50px rgba(214,176,90,.14)}
+.chips span{background:linear-gradient(180deg,rgba(214,176,90,.12),rgba(214,176,90,.03));border-color:rgba(214,176,90,.35)}
+/* buttons */
+.btn{border-color:rgba(214,176,90,.6);transition:background .25s,color .25s,box-shadow .25s,transform .25s}
+.btn:hover{background:rgba(214,176,90,.12);color:#fbe9ad;box-shadow:0 0 22px rgba(214,176,90,.22)}
+.btn.solid,.gal-dots button.on,.bagbtn b,.tabs button[aria-pressed=true],.sizes button[aria-pressed=true]{background:var(--metalbtn);border-color:#e3c26b;color:#1a1204}
+.btn.solid{box-shadow:0 6px 22px rgba(214,176,90,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.solid:hover{background:var(--metalbtn);filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 30px rgba(214,176,90,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.gal-arrow{background:rgba(11,9,6,.7);border-color:rgba(214,176,90,.6);backdrop-filter:blur(6px)}
+.gal-arrow:hover{background:var(--metalbtn);color:#1a1204;box-shadow:0 0 26px rgba(214,176,90,.4)}
+/* collection */
+.gal{background:radial-gradient(ellipse 50% 58% at 50% 46%,rgba(214,176,90,.22),transparent 70%),radial-gradient(ellipse 35% 45% at 20% 50%,rgba(29,53,87,.25),transparent 70%),radial-gradient(ellipse 35% 45% at 80% 50%,rgba(143,42,32,.2),transparent 70%)}
+/* section panels */
+.container>section{background:
+ radial-gradient(90% 60% at 0% 0%,rgba(214,176,90,.12),transparent 60%),
+ linear-gradient(180deg,#1a140b,#110d08 75%);
+ border:1px solid rgba(214,176,90,.2);border-top:1px solid rgba(214,176,90,.55);
+ box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,231,160,.08)}
+.container>section::before{opacity:.06}
+.sec-sub{color:var(--mu)}
+/* cards */
+.card,.tier,.step{background:linear-gradient(180deg,#1f180e,#150f08);border-color:rgba(214,176,90,.18)}
+.card:hover{border-color:rgba(214,176,90,.6);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 34px rgba(214,176,90,.16)}
+.card .pic{background:radial-gradient(circle at 50% 42%,#3a2a14,#140e07 72%)}
+.tier{border-left:3px solid #b98d34}
+.tier.best{border-color:rgba(214,176,90,.6);border-left-color:#f3d98e;box-shadow:0 0 36px rgba(214,176,90,.18);background:linear-gradient(180deg,#2a1f10,#17110a)}
+.deliv div{border-top-color:rgba(214,176,90,.45)}
+.about img{border-color:rgba(214,176,90,.55);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(214,176,90,.12)}
+#faq details{border-bottom-color:rgba(214,176,90,.16)}
+#faq summary{color:#ecd18a}
+#faq details[open] summary{color:#fbe9ad}
+.sec-div i{background:var(--metalbtn);opacity:1}
+/* footer */
+footer{background:linear-gradient(180deg,#0b0906,#080604);border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(214,176,90,.55),transparent) 1}
+</style>
 </body>
 </html>
