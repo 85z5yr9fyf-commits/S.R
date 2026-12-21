@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer;color:inherit}
       <svg class="lampsvg" width="84" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="lmpGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb95e" stop-opacity=".55"/><stop offset="100%" stop-color="#ffb95e" stop-opacity="0"/></radialGradient><linearGradient id="lmpFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff7a1f"/><stop offset="55%" stop-color="#ffb347"/><stop offset="100%" stop-color="#ffe9b0"/></linearGradient><linearGradient id="lmpBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3b860"/><stop offset="50%" stop-color="#a87b35"/><stop offset="100%" stop-color="#7a5523"/></linearGradient></defs><circle cx="60" cy="38" r="34" fill="url(#lmpGlow)"/><g class="lampflame"><path d="M60 16 C66 26 70 32 70 40 C70 48 65.5 53 60 53 C54.5 53 50 48 50 40 C50 32 54 26 60 16 Z" fill="url(#lmpFlame)"/><path d="M60 30 C63 35 64.5 38 64.5 42 C64.5 46.5 62.5 49 60 49 C57.5 49 55.5 46.5 55.5 42 C55.5 38 57 35 60 30 Z" fill="#fff3cf" opacity=".85"/></g><rect x="56" y="52" width="8" height="7" rx="2" fill="#8a6228"/><path d="M28 62 L92 62 C92 80 78 92 60 92 C42 92 28 80 28 62 Z" fill="url(#lmpBrass)"/><rect x="24" y="58" width="72" height="6" rx="3" fill="#caa14e"/><rect x="56" y="92" width="8" height="16" fill="url(#lmpBrass)"/><path d="M38 118 C38 110 47 108 60 108 C73 108 82 110 82 118 L82 122 L38 122 Z" fill="url(#lmpBrass)"/><rect x="32" y="122" width="56" height="6" rx="3" fill="#caa14e"/></svg>
       <h1>Icons to wear,<br>by the Orthodox Lamp</h1>
       <p>Every shirt carries one of S.R.'s hand written icons across the back and the three bar wooden cross on the chest. Choose your design and size, and your shirt is printed for you and posted to your door.</p>
-      <div class="chips"><span><b>$35</b> a shirt</span><span><b>2 for $65</b></span><span><b>3 for $90</b></span><span><b>4 for $125</b></span><span>A3 art prints <b id="printFrom">$30</b></span></div>
+      <div class="chips"><span><b>$35</b> a shirt</span><span><b>2 for $65</b></span><span><b>3 for $90</b></span><span><b>4 for $120</b></span><span>A3 art prints <b id="printFrom">$30</b></span></div>
       <div class="cta"><a class="btn solid" href="#shirts">Choose your shirt</a><a class="btn" href="#prints">Art prints</a></div>
     </div>
     <div class="pair" aria-hidden="true">
@@ -167,7 +167,7 @@ button{font:inherit;cursor:pointer;color:inherit}
     <div class="tier"><div class="n">One shirt</div><div class="p">$35</div><div>Any design, any size</div></div>
     <div class="tier"><div class="n">Two shirts</div><div class="p">$65</div><div>You save $5</div></div>
     <div class="tier best"><div class="n">Three shirts</div><div class="p">$90</div><div>You save $15</div></div>
-    <div class="tier"><div class="n">Four shirts</div><div class="p">$125</div><div>You save $15. Buying more? Every extra three is $90 again</div></div>
+    <div class="tier"><div class="n">Four shirts</div><div class="p">$120</div><div>You save $20. Buying more? You always get the best mix of these deals</div></div>
   </div>
 </section>
 
@@ -394,7 +394,8 @@ const PR=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+n.toLocaleString("en-AU",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-const priceFor=n=>Math.floor(n/3)*90+[0,35,65][n%3];
+const TIER=[0,35,65,90,120];
+const priceFor=n=>{const c=[0];for(let i=1;i<=n;i++){c[i]=Infinity;for(let k=1;k<=4&&k<=i;k++)c[i]=Math.min(c[i],c[i-k]+TIER[k])}return c[n]};
 const findP=(k,id)=>(k==="p"?PR:P).find(p=>p.id===id);
 
 let bag=[];
