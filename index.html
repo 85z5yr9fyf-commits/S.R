@@ -85,6 +85,47 @@ button{font:inherit;cursor:pointer;color:inherit}
   </div>
 </div>
 
+
+<style>
+.gal{position:relative;overflow:hidden;padding:3.4rem 0 2.6rem;background:radial-gradient(ellipse 55% 60% at 50% 46%,rgba(201,168,76,.16),transparent 70%)}
+.gal-head{text-align:center;margin:0 1rem 1.2rem}
+.eyebrow{display:block;font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.gal-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.05;color:var(--gl)}
+.stage{position:relative;height:clamp(380px,60vw,600px);perspective:1500px;outline:none;touch-action:pan-y;user-select:none}
+.ring{position:absolute;inset:0;transform-style:preserve-3d}
+.gcard{position:absolute;left:50%;top:46%;width:clamp(220px,32vw,380px);aspect-ratio:3/4;margin:0;transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .6s,filter .6s;cursor:pointer;will-change:transform}
+.gcard img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;border:1px solid rgba(201,168,76,.3);box-shadow:0 28px 60px rgba(0,0,0,.65);-webkit-box-reflect:below 8px linear-gradient(transparent 72%,rgba(255,255,255,.14));pointer-events:none}
+.gcard.on img{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 30px 80px rgba(0,0,0,.75),0 0 70px rgba(201,168,76,.28)}
+.gal-arrow{position:absolute;top:46%;transform:translateY(-50%);z-index:5;width:54px;height:54px;border-radius:50%;border:1px solid var(--gd);background:rgba(13,13,13,.72);color:var(--gl);font-size:1.7rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.gal-arrow:hover{background:var(--gold);color:#140f02;transform:translateY(-50%) scale(1.06)}
+.gal-arrow.prev{left:max(12px,calc(50% - min(46vw,560px)))}
+.gal-arrow.next{right:max(12px,calc(50% - min(46vw,560px)))}
+.gal-info{text-align:center;margin:clamp(.5rem,3vw,2.2rem) auto 0;max-width:640px;padding:0 1.2rem;min-height:9.5rem}
+.gal-info h3{font-family:var(--disp);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.2rem);color:var(--gl);margin-bottom:.3rem}
+.gal-info p{color:var(--tx);opacity:.88;line-height:1.7}
+.gal-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.gal-dots{display:flex;gap:.55rem;justify-content:center;margin-top:1.2rem}
+.gal-dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gd);background:transparent;padding:0;cursor:pointer;transition:background .3s,transform .3s}
+.gal-dots button.on{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+:root[data-theme=light] .gal-arrow{background:rgba(247,242,230,.85)}
+@media (prefers-reduced-motion:reduce){.gcard{transition:opacity .2s}}
+@media(max-width:640px){.gal-arrow{width:44px;height:44px;font-size:1.4rem;top:auto;bottom:-8px;transform:none}.gal-arrow:hover{transform:scale(1.06)}.gal-arrow.prev{left:calc(50% - 64px)}.gal-arrow.next{right:calc(50% - 64px)}.stage{margin-bottom:3.2rem}}
+</style>
+<section class="gal" id="collection" aria-roledescription="carousel" aria-label="The collection">
+  <div class="gal-head"><span class="eyebrow">The collection</span><h2>Four icons, written by hand</h2></div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Use the arrows to turn through the icons">
+    <div class="ring" id="ring"></div>
+    <button class="gal-arrow prev" id="galPrev" aria-label="Previous icon">&#8249;</button>
+    <button class="gal-arrow next" id="galNext" aria-label="Next icon">&#8250;</button>
+  </div>
+  <div class="gal-info" aria-live="polite">
+    <h3 id="galName"></h3>
+    <p id="galCap"></p>
+    <div class="gal-btns"><button class="btn solid" id="galShirt" data-k="s">See the shirt</button><button class="btn" id="galPrint" data-k="p">A3 print</button></div>
+    <div class="gal-dots" id="galDots"></div>
+  </div>
+</section>
+
 <style>
 .snav{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--br);padding:.55rem 1rem;display:flex;justify-content:center;align-items:center;gap:.35rem;flex-wrap:wrap}
 :root[data-theme=light] .snav{background:rgba(247,242,230,.96)}
@@ -95,7 +136,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 @media(max-width:600px){.snav a.hide-s{display:none}}
 </style>
 <nav class="snav" aria-label="Sections">
-  <a href="#shirts">Shirts</a><a href="#prints">Prints</a><a href="#bundles" class="hide-s">Bundles</a><a href="#how">How it works</a><a href="#about" class="hide-s">About</a><a href="#faq" class="hide-s">Questions</a>
+  <a href="#collection" class="hide-s">Collection</a><a href="#shirts">Shirts</a><a href="#prints">Prints</a><a href="#bundles" class="hide-s">Bundles</a><a href="#how">How it works</a><a href="#about" class="hide-s">About</a><a href="#faq" class="hide-s">Questions</a>
   <button class="bagbtn" id="openBag" aria-label="Open your bag">Bag <b id="bagCount">0</b></button>
 </nav>
 
@@ -604,6 +645,45 @@ $("copyOrder").onclick=async()=>{
   setTimeout(()=>$("copyOrder").textContent="Copy order",2500);
 };
 render();
+
+/* ── 3D collection carousel ── */
+{
+  const GAL=[
+    {img:"img/art-good-shepherd-digital.webp",name:"The Good Shepherd",cap:"Christ kneels to gather the lost lamb as the flock grazes behind Him, beneath the Coptic title against a golden sky.",s:"GSW",p:"PGD"},
+    {img:"img/art-cross.webp",name:"The Cross",cap:"Christ walks toward the cross through the water, His back to us, as its light breaks over Him.",s:"CRS",p:"PCR"},
+    {img:"img/art-theotokos.webp",name:"Theotokos",cap:"The Theotokos in sorrow, eyes lowered, holding a white dove, with a golden halo behind her.",s:"THE",p:"PTH"},
+    {img:"img/art-crucifixion.webp",name:"Crucifixion",cap:"Christ crucified beneath the title INRI, between two crosses, on the hill of Golgotha.",s:"CRU",p:"PCU"}
+  ];
+  const ring=$("ring"),dots=$("galDots"),n=GAL.length;let cur=0;
+  ring.innerHTML=GAL.map((g,i)=>`<figure class="gcard" data-i="${i}"><img src="${g.img}" alt="${esc(g.name)} icon by S.R." loading="${i<2?"eager":"lazy"}" draggable="false"></figure>`).join("");
+  dots.innerHTML=GAL.map((g,i)=>`<button data-i="${i}" aria-label="Show ${esc(g.name)}"></button>`).join("");
+  const cards=[...ring.children],dotEls=[...dots.children];
+  function layout(){
+    const narrow=innerWidth<640;
+    cards.forEach((c,i)=>{
+      let d=i-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;
+      const a=Math.abs(d),hide=a>1||(a===1&&false);
+      const x=d*(narrow?62:68),z=-a*(narrow?180:280),ry=-d*(narrow?34:40),sc=a?.86:1;
+      c.style.transform=`translate(-50%,-50%) translateX(${x}%) translateZ(${z}px) rotateY(${ry}deg) scale(${sc})`;
+      c.style.opacity=a>1?0:1;c.style.filter=a?"brightness(.5) saturate(.85)":"none";
+      c.style.zIndex=10-a;c.style.pointerEvents=a>1?"none":"auto";
+      c.classList.toggle("on",d===0);c.setAttribute("aria-hidden",d!==0);
+    });
+    dotEls.forEach((b,i)=>b.classList.toggle("on",i===cur));
+    const g=GAL[cur];$("galName").textContent=g.name;$("galCap").textContent=g.cap;
+    $("galShirt").dataset.open=g.s;$("galPrint").dataset.open=g.p;
+  }
+  const go=k=>{cur=(k%n+n)%n;layout()};
+  $("galPrev").onclick=()=>go(cur-1);$("galNext").onclick=()=>go(cur+1);
+  dots.onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i)};
+  ring.onclick=e=>{if(swiped)return;const c=e.target.closest(".gcard");if(!c)return;const i=+c.dataset.i;if(i===cur)openProduct(GAL[cur].s,"s");else go(i)};
+  $("stage").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){go(cur-1);e.preventDefault()}if(e.key==="ArrowRight"){go(cur+1);e.preventDefault()}});
+  let sx=null,swiped=false;
+  $("stage").addEventListener("pointerdown",e=>{sx=e.clientX});
+  $("stage").addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;setTimeout(()=>swiped=false,350);go(cur+(dx<0?1:-1))}});
+  addEventListener("resize",layout);
+  layout();
+}
 $("thClose").onclick=()=>$("thanks").close();
 bagDlg.addEventListener("close",closePay);
 {
