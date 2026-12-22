@@ -79,7 +79,7 @@ button{font:inherit;cursor:pointer;color:inherit}
       <div class="cta"><a class="btn solid" href="#shirts">Choose your shirt</a><a class="btn" href="#prints">Art prints</a></div>
     </div>
     <div class="pair" aria-hidden="true">
-      <img src="img/photo-good-shepherd-white-back.webp" alt="White shirt with the Good Shepherd print on the back">
+      <img src="img/photo-good-shepherd-white-worn.webp" alt="White shirt with the Good Shepherd print, worn, seen from behind">
       <img src="img/photo-crucifixion-back.webp" alt="Black shirt with the Crucifixion print, worn, seen from behind">
     </div>
   </div>
@@ -451,17 +451,16 @@ const P=[
 /* photos of the shirts: real = photographed as is, else the print was placed onto the photo.
    Anything without a photo falls back to the drawn preview, which shows the print at its real size. */
 const PH={
- "good-shepherd-w":{back:["photo-good-shepherd-white-worn",2],front:["photo-white-front",1],flat:["photo-good-shepherd-white-back",1]},
+ "good-shepherd-w":{back:["photo-good-shepherd-white-worn",2]},
  "good-shepherd-b":{back:["photo-good-shepherd-black-back",0],front:["photo-black-front",1]},
- "cross-b":{back:["photo-cross-back",0],front:["photo-black-front",1],flat:["photo-cross-flat",1]},
+ "cross-b":{back:["photo-cross-back",0],front:["photo-black-front",1]},
  "theotokos-b":{back:["photo-theotokos-back",0],front:["photo-black-front",1]},
  "crucifixion-b":{back:["photo-crucifixion-back",1],front:["photo-black-front",1]}
 };
-const CAP={2:"Our black shirt, men's fit, edited to white with this print placed on. See Laid flat for a photo of the real white shirt.",1:"Photo of the real shirt, men's fit.",0:"Our real shirt, men's fit, with this print placed onto the photo from the original design.",d:"Drawn preview, with the print shown at its real size on the shirt."};
+const CAP={2:"Our black shirt, men's fit, edited to white with this print placed on.",1:"Photo of the real shirt, men's fit.",0:"Our real shirt, men's fit, with this print placed onto the photo from the original design.",d:"Drawn preview, with the print shown at its real size on the shirt."};
 function shots(p,col,fit){
   const h=fit==="m"&&PH[p.slug+"-"+col]||{};
   const r=["back","front"].map(k=>({k,label:k==="back"?"Back":"Front",src:`img/${h[k]?h[k][0]:p.slug+"-"+col+"-"+fit+"-"+k}.webp`,cap:CAP[h[k]?h[k][1]:"d"]}));
-  if(h.flat)r.push({k:"flat",label:"Laid flat",src:`img/${h.flat[0]}.webp`,cap:CAP[1]});
   return r;
 }
 const PR=[
