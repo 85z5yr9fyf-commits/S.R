@@ -13,7 +13,7 @@ const SHIRTS = { GSW: "Good Shepherd", CRS: "The Cross", THE: "Theotokos", CRU: 
 const PRINTS = { PGD: "Good Shepherd (digital icon)", PCR: "The Cross", PTH: "Theotokos", PCU: "Crucifixion" };
 const COLS = { b: "black", w: "white" };
 const FITS = { m: "men's", w: "women's" };
-const SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
+const SIZES = ["S", "M", "L", "XL", "2XL"];
 const DELIVERY = {
   PO: { label: "Post", ship: { name: "Postage", cents: 1000 } },
   EX: { label: "Fast delivery", ship: { name: "Fast delivery", cents: 2000 } },
