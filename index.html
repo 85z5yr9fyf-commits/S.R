@@ -276,6 +276,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="sec-head"><h2 class="sec-title">Questions</h2></div>
   <details><summary>When will I get my shirt?</summary><p id="etaFaq">Your shirt is sent to print once your order is paid, and it usually arrives within about two weeks. I'll message you if anything holds it up.</p></details>
   <details><summary>What fits and sizes are there?</summary><p>Every design comes in a men's fit and a women's fit, in sizes XS to 3XL. The women's fit is shaped and slimmer through the body, so if you like a looser shirt, choose the men's fit or go up a size. Need a different size? Message me before you order.</p></details>
+  <details id="sizeFaq"><summary>How do I choose my size?</summary><p>These are the measurements of the shirt itself, laid flat, not your body. Chest is armpit to armpit. Length is from the top of the shoulder to the hem. Lay a shirt you like flat, measure it the same way, and pick the closest match.</p><div id="sgFaq"></div></details>
   <details><summary>How big is the print?</summary><p>The pictures show the print at its real size on the shirt. Laid flat, it covers a bit under half the width of the men's shirt. When you wear it, it fills out across your upper back.</p></details>
   <details><summary>What are the art prints like?</summary><p>They are A3 prints of the original full colour artworks, printed to order and posted to you. They come unframed, so you can choose a frame that suits your home or prayer corner.</p></details>
   <details><summary>Can I return or swap my shirt?</summary><p>If your shirt arrives faulty or misprinted, I'll replace it or refund you. Because every shirt is printed just for you, I can't take returns for a change of mind or the wrong size, so please check your size before ordering.</p></details>
@@ -310,6 +311,19 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 0}
 .shotcap{padding:.5rem 12px 14px;font-size:.92rem;line-height:1.45;color:var(--mu);font-style:italic}
 .shotcap:empty{display:none}
+.sg{border:1px solid rgba(214,176,90,.3);border-radius:6px;padding:0 .9rem}
+.sg summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gl);font-weight:600}
+.sg summary::after{content:"+";margin-left:auto;font-size:1.3rem;line-height:1}
+.sg[open] summary::after{content:"\2212"}
+.sgt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+.sgt th,.sgt td{padding:.35rem .5rem;text-align:right;border-top:1px solid rgba(214,176,90,.16)}
+.sgt th:first-child{text-align:left}
+.sgt thead th{border-top:0;color:var(--mu);font-weight:400;font-size:.92rem}
+.sgt tr.on{background:rgba(214,176,90,.16)}
+.sgt tr.on th{color:var(--gl)}
+.sg .note{padding:.6rem 0 .8rem}
+#faq .sgt{max-width:420px;margin:.2rem 0 1rem}
+#faq .sgt caption{text-align:left;font-weight:600;color:var(--gl);padding-bottom:.2rem}
 .tabs button{min-height:40px;padding:0 1rem;border:1px solid var(--gd);border-radius:4px;background:rgba(10,10,10,.8);color:var(--gl)}
 .tabs button[aria-pressed=true]{background:var(--gold);color:#140f02}
 .pd .info{padding:1.6rem;display:flex;flex-direction:column;gap:.7rem}
@@ -333,6 +347,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <div id="fitWrap"><strong>Fit</strong><div class="sizes" id="pdFits" style="margin-top:.4rem"><button data-fit="m" aria-pressed="true">Men's</button><button data-fit="w" aria-pressed="false">Women's</button></div></div>
       <div><strong>Size</strong></div>
       <div class="sizes" id="pdSizes"></div>
+      <details class="sg" id="sgWrap"><summary>Size guide</summary><div id="sgBody"></div></details>
       <div class="note" id="pdMsg">Choose a size to add it to your bag.</div>
       <button class="btn solid" id="pdAdd">Add to bag, $35</button>
     </div>
@@ -438,6 +453,10 @@ const CONFIG = {
 const SIZES=["XS","S","M","L","XL","2XL","3XL"];
 const FITS={m:"Men's",w:"Women's"};
 const COLS={b:"Black",w:"White"};
+/* garment measurements in cm, laid flat: [chest width, length] */
+const SG={m:{S:[46,71],M:[51,74],L:[56,76],XL:[61,79],"2XL":[66,81]},
+          w:{S:[43,63],M:[48,66],L:[53,69],XL:[58,71],"2XL":[63.5,75]}};
+const sgTable=(fit,on,cap)=>`<table class="sgt">${cap?`<caption>${cap}</caption>`:""}<thead><tr><th scope="col">Size</th><th scope="col">Chest width</th><th scope="col">Length</th></tr></thead><tbody>${Object.entries(SG[fit]).map(([k,v])=>`<tr${k===on?' class="on"':""}><th scope="row">${k}</th><td>${v[0]} cm</td><td>${v[1]} cm</td></tr>`).join("")}</tbody></table>`;
 const P=[
  {id:"GSW",slug:"good-shepherd",name:"Good Shepherd",style:"Woodcut",def:"w",
   text:"From my Coptic icon of Christ the Good Shepherd, cut here like a woodblock print. He kneels to gather the lost lamb while the flock grazes behind Him, and an angel brings down the shepherd's crook. The Coptic title above reads Ⲡⲓⲙⲁⲛⲉⲥⲱⲟⲩ ⲉⲑⲛⲁⲛⲉϥ, the Good Shepherd."},
@@ -533,7 +552,11 @@ function showSide(side){
   $("pdImg").alt=`${x.k==="front"?"Front":"Back"} of the ${COLS[curCol].toLowerCase()} ${FITS[curFit].toLowerCase()} ${cur.name} shirt`;
   $("pdTabs").innerHTML=list.map(v=>`<button data-side="${v.k}" aria-pressed="${v.k===x.k}">${v.label}</button>`).join("");
 }
-function addLabel(){$("pdAdd").textContent=curK==="p"?(curSize?`Add to bag, ${money(CONFIG.printPrices[curSize])}`:"Add to bag"):"Add to bag, $35"}
+function sizeGuide(){
+  $("sgWrap").style.display=curK==="p"?"none":"";
+  $("sgBody").innerHTML=sgTable(curFit,curSize,"")+`<p class="note">${FITS[curFit]} fit, measured with the shirt laid flat. Chest is armpit to armpit. Length is from the top of the shoulder to the hem. To check your size, lay a shirt you like flat and measure it the same way.</p>`;
+}
+function addLabel(){sizeGuide();$("pdAdd").textContent=curK==="p"?(curSize?`Add to bag, ${money(CONFIG.printPrices[curSize])}`:"Add to bag"):"Add to bag, $35"}
 function openProduct(id,k){
   curK=k;cur=findP(k,id);curSize=null;curFit="m";curCol=cur.def||"b";
   $("pdName").textContent=cur.name;
@@ -554,10 +577,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if
 $("pdCols").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;curCol=b.dataset.col;
   [...$("pdCols").children].forEach(x=>x.setAttribute("aria-pressed",x===b));showSide(curSide)});
 $("pdFits").addEventListener("click",e=>{const b=e.target.closest("[data-fit]");if(!b)return;curFit=b.dataset.fit;
-  [...$("pdFits").children].forEach(x=>x.setAttribute("aria-pressed",x===b));showSide(curSide)});
+  [...$("pdFits").children].forEach(x=>x.setAttribute("aria-pressed",x===b));showSide(curSide);sizeGuide()});
 $("pdSizes").addEventListener("click",e=>{const b=e.target.closest("[data-size]");if(!b)return;curSize=b.dataset.size;
   [...$("pdSizes").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("pdMsg").textContent="Size "+curSize+" selected.";addLabel()});
 $("pdTabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const k=b.dataset.side;showSide(k);$("pdTabs").querySelector(`[data-side="${k}"]`).focus()});
+$("sgFaq").innerHTML=sgTable("m","","Men's fit")+sgTable("w","","Women's fit");
 $("pdClose").onclick=()=>pd.close();
 pd.addEventListener("click",e=>{if(e.target===pd)pd.close()});
 $("pdAdd").onclick=()=>{
