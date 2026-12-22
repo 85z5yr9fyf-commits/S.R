@@ -180,7 +180,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="sec-head"><h2 class="sec-title">The shirts</h2></div>
   <p class="sec-sub">Four designs, each on a black or white shirt in a men's or women's fit. Tap a shirt to read about it, choose your colour, fit and size, and add it to your bag.</p>
   <div class="grid" id="grid"></div>
-  <p class="small" style="margin-top:1rem">These are photos of our real shirts. For the Cross and the Theotokos, the print has been placed onto the photo from the original design. The print looks smaller laid flat and fills out when the shirt is worn.</p>
+  <p class="small" style="margin-top:1rem">These are photos of our real shirts. For the Good Shepherd, the Cross and the Theotokos, the print has been placed onto the photo from the original design, and the Good Shepherd shirt was edited from black to white. The print looks smaller laid flat and fills out when the shirt is worn.</p>
 </section>
 
 <div class="sec-div"><i></i></div>
@@ -451,13 +451,13 @@ const P=[
 /* photos of the shirts: real = photographed as is, else the print was placed onto the photo.
    Anything without a photo falls back to the drawn preview, which shows the print at its real size. */
 const PH={
- "good-shepherd-w":{back:["photo-good-shepherd-white-back",1],front:["photo-white-front",1]},
+ "good-shepherd-w":{back:["photo-good-shepherd-white-worn",2],front:["photo-white-front",1],flat:["photo-good-shepherd-white-back",1]},
  "good-shepherd-b":{back:["photo-good-shepherd-black-back",0],front:["photo-black-front",1]},
  "cross-b":{back:["photo-cross-back",0],front:["photo-black-front",1],flat:["photo-cross-flat",1]},
  "theotokos-b":{back:["photo-theotokos-back",0],front:["photo-black-front",1]},
  "crucifixion-b":{back:["photo-crucifixion-back",1],front:["photo-black-front",1]}
 };
-const CAP={1:"Photo of the real shirt, men's fit.",0:"Our real shirt, men's fit, with this print placed onto the photo from the original design.",d:"Drawn preview, with the print shown at its real size on the shirt."};
+const CAP={2:"Our black shirt, men's fit, edited to white with this print placed on. See Laid flat for a photo of the real white shirt.",1:"Photo of the real shirt, men's fit.",0:"Our real shirt, men's fit, with this print placed onto the photo from the original design.",d:"Drawn preview, with the print shown at its real size on the shirt."};
 function shots(p,col,fit){
   const h=fit==="m"&&PH[p.slug+"-"+col]||{};
   const r=["back","front"].map(k=>({k,label:k==="back"?"Back":"Front",src:`img/${h[k]?h[k][0]:p.slug+"-"+col+"-"+fit+"-"+k}.webp`,cap:CAP[h[k]?h[k][1]:"d"]}));
