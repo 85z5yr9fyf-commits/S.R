@@ -79,8 +79,8 @@ button{font:inherit;cursor:pointer;color:inherit}
       <div class="cta"><a class="btn solid" href="#shirts">Choose your shirt</a><a class="btn" href="#prints">Art prints</a></div>
     </div>
     <div class="pair" aria-hidden="true">
-      <img src="img/crucifixion-b-m-back.webp" alt="">
-      <img src="img/theotokos-b-m-back.webp" alt="">
+      <img src="img/photo-good-shepherd-white-back.webp" alt="White shirt with the Good Shepherd print on the back">
+      <img src="img/photo-crucifixion-back.webp" alt="Black shirt with the Crucifixion print, worn, seen from behind">
     </div>
   </div>
 </div>
@@ -180,7 +180,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="sec-head"><h2 class="sec-title">The shirts</h2></div>
   <p class="sec-sub">Four designs, each on a black or white shirt in a men's or women's fit. Tap a shirt to read about it, choose your colour, fit and size, and add it to your bag.</p>
   <div class="grid" id="grid"></div>
-  <p class="small" style="margin-top:1rem">Shirt pictures are previews of the print. Photos of the real shirts are coming soon.</p>
+  <p class="small" style="margin-top:1rem">These are photos of our real shirts. For the Cross and the Theotokos, the print has been placed onto the photo from the original design. The print looks smaller laid flat and fills out when the shirt is worn.</p>
 </section>
 
 <div class="sec-div"><i></i></div>
@@ -256,7 +256,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <section id="about">
   <div class="sec-head"><h2 class="sec-title">About the artist</h2></div>
   <div class="about">
-    <img src="img/good-shepherd-w-m-back.webp" alt="White shirt with the Good Shepherd woodcut print on the back">
+    <img src="img/photo-black-front.webp" alt="Front of the black shirt, worn, with the three bar wooden cross and S.R. on the chest" loading="lazy">
     <div>
       <p>I'm S.R., an artist from Melbourne. You'll find my mark on every shirt and print. I write icons in the Coptic tradition, inspired by the Neo-Coptic school of Isaac Fanous, and make other sacred artworks too, by hand and digitally in Procreate.</p>
       <p>Not every piece here starts from a blank page. Some are my own originals, and some begin with images from other works that inspired me, which I appropriate and develop into my own. Each work takes around nine hours of care and attention to every small detail.</p>
@@ -276,6 +276,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="sec-head"><h2 class="sec-title">Questions</h2></div>
   <details><summary>When will I get my shirt?</summary><p id="etaFaq">Your shirt is sent to print once your order is paid, and it usually arrives within about two weeks. I'll message you if anything holds it up.</p></details>
   <details><summary>What fits and sizes are there?</summary><p>Every design comes in a men's fit and a women's fit, in sizes XS to 3XL. The women's fit is shaped and slimmer through the body, so if you like a looser shirt, choose the men's fit or go up a size. Need a different size? Message me before you order.</p></details>
+  <details><summary>How big is the print?</summary><p>The pictures show the print at its real size on the shirt. Laid flat, it covers a bit under half the width of the men's shirt. When you wear it, it fills out across your upper back.</p></details>
   <details><summary>What are the art prints like?</summary><p>They are A3 prints of the original full colour artworks, printed to order and posted to you. They come unframed, so you can choose a frame that suits your home or prayer corner.</p></details>
   <details><summary>Can I return or swap my shirt?</summary><p>If your shirt arrives faulty or misprinted, I'll replace it or refund you. Because every shirt is printed just for you, I can't take returns for a change of mind or the wrong size, so please check your size before ordering.</p></details>
   <details><summary>How do I wash it?</summary><p>Turn it inside out and wash cold. Don't tumble dry, and don't iron over the print.</p></details>
@@ -303,7 +304,12 @@ dialog{border:1px solid var(--gd);padding:0;border-radius:14px;background:var(--
 dialog::backdrop{background:rgba(0,0,0,.72)}
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .pd .imgs{position:relative;background:#1a140d}
-.tabs{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
+#pdlg{margin:auto}
+.pd .imgs{display:flex;flex-direction:column}
+.pd .imgs img{width:100%;height:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 0}
+.shotcap{padding:.5rem 12px 14px;font-size:.92rem;line-height:1.45;color:var(--mu);font-style:italic}
+.shotcap:empty{display:none}
 .tabs button{min-height:40px;padding:0 1rem;border:1px solid var(--gd);border-radius:4px;background:rgba(10,10,10,.8);color:var(--gl)}
 .tabs button[aria-pressed=true]{background:var(--gold);color:#140f02}
 .pd .info{padding:1.6rem;display:flex;flex-direction:column;gap:.7rem}
@@ -318,7 +324,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 <dialog id="pdlg" aria-labelledby="pdName">
   <button class="x" id="pdClose" aria-label="Close">×</button>
   <div class="pd">
-    <div class="imgs"><img id="pdImg" src="" alt=""><div class="tabs"><button id="tBack" aria-pressed="true">Back</button><button id="tFront" aria-pressed="false">Front</button></div></div>
+    <div class="imgs"><img id="pdImg" src="" alt=""><div class="tabs" id="pdTabs"></div><p class="shotcap" id="pdCap" aria-live="polite"></p></div>
     <div class="info">
       <h3 id="pdName"></h3>
       <div class="note" id="pdMeta"></div>
@@ -442,6 +448,22 @@ const P=[
  {id:"CRU",slug:"crucifixion",name:"Crucifixion",style:"One colour print",def:"b",
   text:"Christ crucified beneath the title INRI, between two crosses, as the storm breaks over Golgotha. Framed by a wooden arch with light pouring around it, engraved in fine lines."}
 ];
+/* photos of the shirts: real = photographed as is, else the print was placed onto the photo.
+   Anything without a photo falls back to the drawn preview, which shows the print at its real size. */
+const PH={
+ "good-shepherd-w":{back:["photo-good-shepherd-white-back",1],front:["photo-white-front",1]},
+ "good-shepherd-b":{back:["photo-good-shepherd-black-back",0],front:["photo-black-front",1]},
+ "cross-b":{back:["photo-cross-back",0],front:["photo-black-front",1],flat:["photo-cross-flat",1]},
+ "theotokos-b":{back:["photo-theotokos-back",0],front:["photo-black-front",1]},
+ "crucifixion-b":{back:["photo-crucifixion-back",1],front:["photo-black-front",1]}
+};
+const CAP={1:"Photo of the real shirt, men's fit.",0:"Our real shirt, men's fit, with this print placed onto the photo from the original design.",d:"Drawn preview, with the print shown at its real size on the shirt."};
+function shots(p,col,fit){
+  const h=fit==="m"&&PH[p.slug+"-"+col]||{};
+  const r=["back","front"].map(k=>({k,label:k==="back"?"Back":"Front",src:`img/${h[k]?h[k][0]:p.slug+"-"+col+"-"+fit+"-"+k}.webp`,cap:CAP[h[k]?h[k][1]:"d"]}));
+  if(h.flat)r.push({k:"flat",label:"Laid flat",src:`img/${h.flat[0]}.webp`,cap:CAP[1]});
+  return r;
+}
 const PR=[
  {id:"PGD",slug:"print-good-shepherd-digital",name:"Good Shepherd",style:"Digital icon",sizes:["A3"],
   text:"My icon of Christ the Good Shepherd, written in Procreate. He kneels to gather the lost lamb as the flock grazes behind Him, with the Coptic title in red against a golden sky."},
@@ -479,8 +501,8 @@ if(!CONFIG.instagram&&CONFIG.email) $("contactText").innerHTML=`Questions? Email
 $("grid").innerHTML=P.map(p=>`
  <article class="card">
   <div class="pic" data-open="${p.id}" data-k="s">
-   <img class="b" src="img/${p.slug}-${p.def}-m-back.webp" alt="${COLS[p.def]} shirt with the ${esc(p.name)} print on the back" loading="lazy">
-   <img class="f" src="img/${p.slug}-${p.def}-m-front.webp" alt="" loading="lazy">
+   <img class="b" src="${shots(p,p.def,"m")[0].src}" alt="${COLS[p.def]} shirt with the ${esc(p.name)} print on the back" loading="lazy">
+   <img class="f" src="${shots(p,p.def,"m")[1].src}" alt="" loading="lazy">
   </div>
   <div class="body">
    <h3>${esc(p.name)}</h3>
@@ -503,10 +525,11 @@ let cur=null,curK="s",curSize=null,curFit="m",curCol="b",curSide="back";
 const pd=$("pdlg");
 function showSide(side){
   curSide=side;
-  if(curK==="p"){$("pdImg").src=`img/${cur.slug}.webp`;$("pdImg").alt=`Art print of the ${cur.name}`;return}
-  $("pdImg").src=`img/${cur.slug}-${curCol}-${curFit}-${side}.webp`;
-  $("pdImg").alt=`${side==="back"?"Back":"Front"} of the ${COLS[curCol].toLowerCase()} ${FITS[curFit].toLowerCase()} ${cur.name} shirt`;
-  $("tBack").setAttribute("aria-pressed",side==="back");$("tFront").setAttribute("aria-pressed",side==="front");
+  if(curK==="p"){$("pdImg").src=`img/${cur.slug}.webp`;$("pdImg").alt=`Art print of the ${cur.name}`;$("pdCap").textContent="";return}
+  const list=shots(cur,curCol,curFit),x=list.find(v=>v.k===side)||list[0];curSide=x.k;
+  $("pdImg").src=x.src;$("pdCap").textContent=x.cap;
+  $("pdImg").alt=`${x.k==="front"?"Front":"Back"} of the ${COLS[curCol].toLowerCase()} ${FITS[curFit].toLowerCase()} ${cur.name} shirt`;
+  $("pdTabs").innerHTML=list.map(v=>`<button data-side="${v.k}" aria-pressed="${v.k===x.k}">${v.label}</button>`).join("");
 }
 function addLabel(){$("pdAdd").textContent=curK==="p"?(curSize?`Add to bag, ${money(CONFIG.printPrices[curSize])}`:"Add to bag"):"Add to bag, $35"}
 function openProduct(id,k){
@@ -532,7 +555,7 @@ $("pdFits").addEventListener("click",e=>{const b=e.target.closest("[data-fit]");
   [...$("pdFits").children].forEach(x=>x.setAttribute("aria-pressed",x===b));showSide(curSide)});
 $("pdSizes").addEventListener("click",e=>{const b=e.target.closest("[data-size]");if(!b)return;curSize=b.dataset.size;
   [...$("pdSizes").children].forEach(x=>x.setAttribute("aria-pressed",x===b));$("pdMsg").textContent="Size "+curSize+" selected.";addLabel()});
-$("tBack").onclick=()=>showSide("back");$("tFront").onclick=()=>showSide("front");
+$("pdTabs").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(!b)return;const k=b.dataset.side;showSide(k);$("pdTabs").querySelector(`[data-side="${k}"]`).focus()});
 $("pdClose").onclick=()=>pd.close();
 pd.addEventListener("click",e=>{if(e.target===pd)pd.close()});
 $("pdAdd").onclick=()=>{
@@ -562,7 +585,7 @@ const label=x=>{const p=findP(x.k,x.id);return x.k==="p"?`${p.name} print (${p.s
 function render(){
   const n=count(),ns=shirtsN();$("bagCount").textContent=n;
   $("items").innerHTML=n?bag.map((x,i)=>{const p=findP(x.k,x.id);return `
-   <div class="it"><img src="img/${x.k==="p"?p.slug:p.slug+"-"+x.col+"-"+x.fit+"-back"}.webp" alt="">
+   <div class="it"><img src="img/${x.k==="p"?p.slug:shots(p,x.col,x.fit)[0].src.slice(4,-5)}.webp" alt="">
     <div><strong>${esc(p.name)}</strong><div class="small">${x.k==="p"?esc(p.style)+" print, "+esc(x.size):esc(COLS[x.col])+", "+esc(FITS[x.fit].toLowerCase())+" fit, size "+esc(x.size)}</div></div>
     <div class="q"><button data-dec="${i}" aria-label="One less">−</button><span>${x.q}</span><button data-inc="${i}" aria-label="One more">+</button></div>
    </div>`}).join(""):`<div class="empty">Your bag is empty. Choose a shirt or a print to begin.</div>`;
