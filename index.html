@@ -75,7 +75,7 @@ button{font:inherit;cursor:pointer;color:inherit}
       <svg class="lampsvg" width="84" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="lmpGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb95e" stop-opacity=".55"/><stop offset="100%" stop-color="#ffb95e" stop-opacity="0"/></radialGradient><linearGradient id="lmpFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff7a1f"/><stop offset="55%" stop-color="#ffb347"/><stop offset="100%" stop-color="#ffe9b0"/></linearGradient><linearGradient id="lmpBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3b860"/><stop offset="50%" stop-color="#a87b35"/><stop offset="100%" stop-color="#7a5523"/></linearGradient></defs><circle cx="60" cy="38" r="34" fill="url(#lmpGlow)"/><g class="lampflame"><path d="M60 16 C66 26 70 32 70 40 C70 48 65.5 53 60 53 C54.5 53 50 48 50 40 C50 32 54 26 60 16 Z" fill="url(#lmpFlame)"/><path d="M60 30 C63 35 64.5 38 64.5 42 C64.5 46.5 62.5 49 60 49 C57.5 49 55.5 46.5 55.5 42 C55.5 38 57 35 60 30 Z" fill="#fff3cf" opacity=".85"/></g><rect x="56" y="52" width="8" height="7" rx="2" fill="#8a6228"/><path d="M28 62 L92 62 C92 80 78 92 60 92 C42 92 28 80 28 62 Z" fill="url(#lmpBrass)"/><rect x="24" y="58" width="72" height="6" rx="3" fill="#caa14e"/><rect x="56" y="92" width="8" height="16" fill="url(#lmpBrass)"/><path d="M38 118 C38 110 47 108 60 108 C73 108 82 110 82 118 L82 122 L38 122 Z" fill="url(#lmpBrass)"/><rect x="32" y="122" width="56" height="6" rx="3" fill="#caa14e"/></svg>
       <h1>Sacred art to wear,<br>by the Orthodox Lamp</h1>
       <p>Every shirt carries one of S.R.'s artworks across the back and the Coptic cross on the chest. Choose your design and size, and your shirt is printed for you and posted to your door.</p>
-      <div class="chips"><span><b>$35</b> a shirt</span><span><b>2 for $65</b></span><span><b>3 for $90</b></span><span><b>4 for $120</b></span><span>A3 art prints <b id="printFrom">$30</b></span></div>
+      <div class="chips"><span><b>$40</b> a shirt</span><span><b>2 for $65</b></span><span><b>3 for $90</b></span><span><b>4 for $120</b></span><span>A3 art prints <b id="printFrom">$30</b></span></div>
       <div class="cta"><a class="btn solid" href="#shirts">Choose your shirt</a><a class="btn" href="#prints">Art prints</a></div>
     </div>
     <div class="pair" aria-hidden="true">
@@ -213,10 +213,10 @@ button{font:inherit;cursor:pointer;color:inherit}
   <div class="sec-head"><h2 class="sec-title">Bundle and save</h2></div>
   <p class="sec-sub">Mix any designs and sizes. The bundle price is applied in your bag automatically.</p>
   <div class="tiers">
-    <div class="tier"><div class="n">One shirt</div><div class="p">$35</div><div>Any design, any size</div></div>
-    <div class="tier"><div class="n">Two shirts</div><div class="p">$65</div><div>You save $5</div></div>
-    <div class="tier best"><div class="n">Three shirts</div><div class="p">$90</div><div>You save $15</div></div>
-    <div class="tier"><div class="n">Four shirts</div><div class="p">$120</div><div>You save $20. Buying more? You always get the best mix of these deals</div></div>
+    <div class="tier"><div class="n">One shirt</div><div class="p">$40</div><div>Any design, any size</div></div>
+    <div class="tier"><div class="n">Two shirts</div><div class="p">$65</div><div>You save $15</div></div>
+    <div class="tier best"><div class="n">Three shirts</div><div class="p">$90</div><div>You save $30</div></div>
+    <div class="tier"><div class="n">Four shirts</div><div class="p">$120</div><div>You save $40. Buying more? You always get the best mix of these deals</div></div>
   </div>
 </section>
 
@@ -349,7 +349,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
       <div class="sizes" id="pdSizes"></div>
       <details class="sg" id="sgWrap"><summary>Size guide</summary><div id="sgBody"></div></details>
       <div class="note" id="pdMsg">Choose a size to add it to your bag.</div>
-      <button class="btn solid" id="pdAdd">Add to bag, $35</button>
+      <button class="btn solid" id="pdAdd">Add to bag, $40</button>
     </div>
   </div>
 </dialog>
@@ -444,7 +444,7 @@ const CONFIG = {
   checkoutApi: "https://orthodox-lamp-checkout.sebazz7397.workers.dev",   // the Worker address, e.g. "https://orthodox-lamp-checkout.yourname.workers.dev"
   stripePk: "pk_live_51Unvk8Pt0FWQS5vI1EgkK2Iv4nS3JUR9eK5zqHYlXA89OBzSCQ1qcZWE0SaUdk9KrW3TLk0xFm9Ipr1WHGDWYnnK00y89AynEH",      // Stripe publishable key (starts pk_live_). Safe to be public.
   stripe: {
-    links:  { 1:"https://buy.stripe.com/cNi9AV6Ji5eD1rO8KE5sA00", 2:"https://buy.stripe.com/bJe8wR1oYayXdaw2mg5sA01", 3:"https://buy.stripe.com/eVqaEZd7GayX4E01ic5sA02", 4:"https://buy.stripe.com/8x214p7NmbD1b2oaSM5sA03" },
+    links:  { 1:"", 2:"https://buy.stripe.com/bJe8wR1oYayXdaw2mg5sA01", 3:"https://buy.stripe.com/eVqaEZd7GayX4E01ic5sA02", 4:"https://buy.stripe.com/8x214p7NmbD1b2oaSM5sA03" },
     post:   {}, pickup: {}    // optional: separate links for post or pickup override "links"
   }
 };
@@ -498,7 +498,7 @@ const PR=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+n.toLocaleString("en-AU",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-const TIER=[0,35,65,90,120];
+const TIER=[0,40,65,90,120];
 const priceFor=n=>{const c=[0];for(let i=1;i<=n;i++){c[i]=Infinity;for(let k=1;k<=4&&k<=i;k++)c[i]=Math.min(c[i],c[i-k]+TIER[k])}return c[n]};
 const findP=(k,id)=>(k==="p"?PR:P).find(p=>p.id===id);
 
@@ -528,7 +528,7 @@ $("grid").innerHTML=P.map(p=>`
   <div class="body">
    <h3>${esc(p.name)}</h3>
    <div class="meta">${esc(p.style)}, black or white, men's and women's fits</div>
-   <div class="row"><span class="price">$35</span><button class="btn" data-open="${p.id}" data-k="s">Choose size</button></div>
+   <div class="row"><span class="price">$40</span><button class="btn" data-open="${p.id}" data-k="s">Choose size</button></div>
   </div>
  </article>`).join("");
 $("printGrid").innerHTML=PR.map(p=>`
@@ -556,7 +556,7 @@ function sizeGuide(){
   $("sgWrap").style.display=curK==="p"?"none":"";
   $("sgBody").innerHTML=sgTable(curFit,curSize,"")+`<p class="note">${FITS[curFit]} fit, measured with the shirt laid flat. Chest is armpit to armpit. Length is from the top of the shoulder to the hem. To check your size, lay a shirt you like flat and measure it the same way.</p>`;
 }
-function addLabel(){sizeGuide();$("pdAdd").textContent=curK==="p"?(curSize?`Add to bag, ${money(CONFIG.printPrices[curSize])}`:"Add to bag"):"Add to bag, $35"}
+function addLabel(){sizeGuide();$("pdAdd").textContent=curK==="p"?(curSize?`Add to bag, ${money(CONFIG.printPrices[curSize])}`:"Add to bag"):"Add to bag, $40"}
 function openProduct(id,k){
   curK=k;cur=findP(k,id);curSize=null;curFit="m";curCol=cur.def||"b";
   $("pdName").textContent=cur.name;
@@ -616,7 +616,7 @@ function render(){
     <div class="q"><button data-dec="${i}" aria-label="One less">−</button><span>${x.q}</span><button data-inc="${i}" aria-label="One more">+</button></div>
    </div>`}).join(""):`<div class="empty">Your bag is empty. Choose a shirt or a print to begin.</div>`;
   $("checkoutBits").style.display=n?"":"none";
-  const full=ns*35+printsTotal(),price=priceFor(ns)+printsTotal(),post=n?shipFee():0,link=embedOn()?"embed":linkFor();
+  const full=ns*40+printsTotal(),price=priceFor(ns)+printsTotal(),post=n?shipFee():0,link=embedOn()?"embed":linkFor();
   const parts=[];if(ns)parts.push(ns+(ns===1?" shirt":" shirts"));if(printsN())parts.push(printsN()+(printsN()===1?" print":" prints"));
   $("nShirts").textContent=parts.join(", ")||"0 items";$("sub").textContent=money(full);
   $("saveRow").hidden=!(full-price);$("saveAmt").textContent="−"+money(full-price);

@@ -18,7 +18,7 @@ const DELIVERY = {
   PO: { label: "Post", ship: { name: "Postage", cents: 1000 } },
   EX: { label: "Fast delivery", ship: { name: "Fast delivery", cents: 2000 } },
 };
-const TIER = [0, 3500, 6500, 9000, 12000]; // 1 to 4 shirts, in cents
+const TIER = [0, 4000, 6500, 9000, 12000]; // 1 to 4 shirts, in cents
 const PRINT_CENTS = 3000;
 
 // Cheapest mix of the 1, 2, 3 and 4 shirt deals.
