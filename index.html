@@ -75,7 +75,7 @@ button{font:inherit;cursor:pointer;color:inherit}
       <svg class="lampsvg" width="84" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="lmpGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb95e" stop-opacity=".55"/><stop offset="100%" stop-color="#ffb95e" stop-opacity="0"/></radialGradient><linearGradient id="lmpFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff7a1f"/><stop offset="55%" stop-color="#ffb347"/><stop offset="100%" stop-color="#ffe9b0"/></linearGradient><linearGradient id="lmpBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3b860"/><stop offset="50%" stop-color="#a87b35"/><stop offset="100%" stop-color="#7a5523"/></linearGradient></defs><circle cx="60" cy="38" r="34" fill="url(#lmpGlow)"/><g class="lampflame"><path d="M60 16 C66 26 70 32 70 40 C70 48 65.5 53 60 53 C54.5 53 50 48 50 40 C50 32 54 26 60 16 Z" fill="url(#lmpFlame)"/><path d="M60 30 C63 35 64.5 38 64.5 42 C64.5 46.5 62.5 49 60 49 C57.5 49 55.5 46.5 55.5 42 C55.5 38 57 35 60 30 Z" fill="#fff3cf" opacity=".85"/></g><rect x="56" y="52" width="8" height="7" rx="2" fill="#8a6228"/><path d="M28 62 L92 62 C92 80 78 92 60 92 C42 92 28 80 28 62 Z" fill="url(#lmpBrass)"/><rect x="24" y="58" width="72" height="6" rx="3" fill="#caa14e"/><rect x="56" y="92" width="8" height="16" fill="url(#lmpBrass)"/><path d="M38 118 C38 110 47 108 60 108 C73 108 82 110 82 118 L82 122 L38 122 Z" fill="url(#lmpBrass)"/><rect x="32" y="122" width="56" height="6" rx="3" fill="#caa14e"/></svg>
       <h1>Sacred art to wear,<br>by the Orthodox Lamp</h1>
       <p>Every shirt carries one of S.R.'s artworks across the back and the Coptic cross on the chest. Choose your design and size, and your shirt is printed for you and posted to your door.</p>
-      <div class="chips"><span><b>$40</b> a shirt</span><span><b>2 for $65</b></span><span><b>3 for $90</b></span><span><b>4 for $120</b></span><span>A3 art prints <b id="printFrom">$30</b></span></div>
+      <div class="chips"><span><b>$40</b> a shirt</span><span><b>2 for $75</b></span><span><b>3 for $105</b></span><span><b>4 for $135</b></span><span>A3 art prints <b id="printFrom">$30</b></span></div>
       <div class="cta"><a class="btn solid" href="#shirts">Choose your shirt</a><a class="btn" href="#prints">Art prints</a></div>
     </div>
     <div class="pair" aria-hidden="true">
@@ -214,9 +214,9 @@ button{font:inherit;cursor:pointer;color:inherit}
   <p class="sec-sub">Mix any designs and sizes. The bundle price is applied in your bag automatically.</p>
   <div class="tiers">
     <div class="tier"><div class="n">One shirt</div><div class="p">$40</div><div>Any design, any size</div></div>
-    <div class="tier"><div class="n">Two shirts</div><div class="p">$65</div><div>You save $15</div></div>
-    <div class="tier best"><div class="n">Three shirts</div><div class="p">$90</div><div>You save $30</div></div>
-    <div class="tier"><div class="n">Four shirts</div><div class="p">$120</div><div>You save $40. Buying more? You always get the best mix of these deals</div></div>
+    <div class="tier"><div class="n">Two shirts</div><div class="p">$75</div><div>You save $5</div></div>
+    <div class="tier best"><div class="n">Three shirts</div><div class="p">$105</div><div>You save $15</div></div>
+    <div class="tier"><div class="n">Four shirts</div><div class="p">$135</div><div>You save $25. Buying more? You always get the best mix of these deals</div></div>
   </div>
 </section>
 
@@ -444,7 +444,7 @@ const CONFIG = {
   checkoutApi: "https://orthodox-lamp-checkout.sebazz7397.workers.dev",   // the Worker address, e.g. "https://orthodox-lamp-checkout.yourname.workers.dev"
   stripePk: "pk_live_51Unvk8Pt0FWQS5vI1EgkK2Iv4nS3JUR9eK5zqHYlXA89OBzSCQ1qcZWE0SaUdk9KrW3TLk0xFm9Ipr1WHGDWYnnK00y89AynEH",      // Stripe publishable key (starts pk_live_). Safe to be public.
   stripe: {
-    links:  { 1:"", 2:"https://buy.stripe.com/bJe8wR1oYayXdaw2mg5sA01", 3:"https://buy.stripe.com/eVqaEZd7GayX4E01ic5sA02", 4:"https://buy.stripe.com/8x214p7NmbD1b2oaSM5sA03" },
+    links:  { 1:"", 2:"", 3:"", 4:"" },
     post:   {}, pickup: {}    // optional: separate links for post or pickup override "links"
   }
 };
@@ -498,7 +498,7 @@ const PR=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"$"+n.toLocaleString("en-AU",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
-const TIER=[0,40,65,90,120];
+const TIER=[0,40,75,105,135];
 const priceFor=n=>{const c=[0];for(let i=1;i<=n;i++){c[i]=Infinity;for(let k=1;k<=4&&k<=i;k++)c[i]=Math.min(c[i],c[i-k]+TIER[k])}return c[n]};
 const findP=(k,id)=>(k==="p"?PR:P).find(p=>p.id===id);
 
