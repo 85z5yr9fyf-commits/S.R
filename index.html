@@ -39,15 +39,6 @@ button{font:inherit;cursor:pointer;color:inherit}
 .top-lamp{flex:0 0 auto;border:1px solid var(--gd);color:var(--gl);border-radius:4px;padding:.45rem 1.1rem;font-size:.9rem;letter-spacing:.05em;text-decoration:none;transition:background .2s}
 .top-lamp:hover{background:var(--bg3)}
 </style>
-<div class="topbar">
-  <div class="b1">The Orthodox Lamp</div>
-  <div class="topline">
-    <div class="t1">Coptic icons and Orthodox art, made to be worn</div>
-    <div class="t2">Each shirt is printed to order and sent straight to you</div>
-  </div>
-  <a class="top-lamp" href="https://85z5yr9fyf-commits.github.io/the-orthodox-lamp/" target="_blank" rel="noopener">Apologetics library</a>
-</div>
-
 <style>
 .hero{background:radial-gradient(ellipse 54% 84% at 21% 44%,rgba(201,168,76,.16),transparent 64%),linear-gradient(180deg,#111 0%,var(--bg) 100%);padding:3.6rem 1.5rem;border-bottom:1px solid var(--br)}
 :root[data-theme=light] .hero{background:radial-gradient(ellipse 54% 84% at 21% 44%,rgba(138,106,32,.14),transparent 64%),linear-gradient(180deg,#f2ead6 0%,var(--bg) 100%)}
@@ -69,18 +60,20 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pair img:last-child{right:0;top:0}
 @media(max-width:780px){.hero-in{grid-template-columns:minmax(0,1fr);gap:2rem}.pair{order:2}}
 </style>
+<nav class="snav" aria-label="Sections"><a class="brand" href="#top">The Orthodox Lamp</a>
+  <a href="#shirts">Shirts</a><a href="#prints">Prints</a><a href="#about" class="hide-s">About</a><a href="#faq" class="hide-s">Questions</a>
+  <button class="bagbtn" id="openBag" aria-label="Open your bag">Bag <b id="bagCount">0</b></button>
+</nav>
 <div class="hero" id="top">
   <div class="hero-in">
     <div>
       <svg class="lampsvg" width="84" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="lmpGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffb95e" stop-opacity=".55"/><stop offset="100%" stop-color="#ffb95e" stop-opacity="0"/></radialGradient><linearGradient id="lmpFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#ff7a1f"/><stop offset="55%" stop-color="#ffb347"/><stop offset="100%" stop-color="#ffe9b0"/></linearGradient><linearGradient id="lmpBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e3b860"/><stop offset="50%" stop-color="#a87b35"/><stop offset="100%" stop-color="#7a5523"/></linearGradient></defs><circle cx="60" cy="38" r="34" fill="url(#lmpGlow)"/><g class="lampflame"><path d="M60 16 C66 26 70 32 70 40 C70 48 65.5 53 60 53 C54.5 53 50 48 50 40 C50 32 54 26 60 16 Z" fill="url(#lmpFlame)"/><path d="M60 30 C63 35 64.5 38 64.5 42 C64.5 46.5 62.5 49 60 49 C57.5 49 55.5 46.5 55.5 42 C55.5 38 57 35 60 30 Z" fill="#fff3cf" opacity=".85"/></g><rect x="56" y="52" width="8" height="7" rx="2" fill="#8a6228"/><path d="M28 62 L92 62 C92 80 78 92 60 92 C42 92 28 80 28 62 Z" fill="url(#lmpBrass)"/><rect x="24" y="58" width="72" height="6" rx="3" fill="#caa14e"/><rect x="56" y="92" width="8" height="16" fill="url(#lmpBrass)"/><path d="M38 118 C38 110 47 108 60 108 C73 108 82 110 82 118 L82 122 L38 122 Z" fill="url(#lmpBrass)"/><rect x="32" y="122" width="56" height="6" rx="3" fill="#caa14e"/></svg>
       <h1>Sacred art to wear,<br>by the Orthodox Lamp</h1>
-      <p>Every shirt carries one of S.R.'s artworks across the back and the Coptic cross on the chest. Choose your design and size, and your shirt is printed for you and posted to your door.</p>
-      <div class="chips"><span><b>$40</b> a shirt</span><span><b>2 for $75</b></span><span><b>3 for $105</b></span><span><b>4 for $135</b></span><span>A3 art prints <b id="printFrom">$30</b></span></div>
-      <div class="cta"><a class="btn solid" href="#shirts">Choose your shirt</a><a class="btn" href="#prints">Art prints</a></div>
+      <p>Coptic icons and Orthodox art by S.R., printed for you and posted to your door.</p>
+      <div class="cta"><a class="btn solid" href="#shirts">See the shirts</a><a class="btn" href="#prints">Art prints</a></div>
     </div>
     <div class="pair" aria-hidden="true">
-      <img src="img/photo-good-shepherd-white-v2.webp" alt="White shirt with the Good Shepherd print, worn, seen from behind">
-      <img src="img/photo-crucifixion-back.webp" alt="Black shirt with the Crucifixion print, worn, seen from behind">
+      <img src="img/photo-saint-mary-back-v2.webp" alt="Black shirt with the Saint Mary print, worn, seen from behind">
     </div>
   </div>
 </div>
@@ -117,7 +110,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 @media(max-width:640px){.gal-arrow{width:44px;height:44px;font-size:1.4rem;top:auto;bottom:-8px;transform:none}.gal-arrow:hover{transform:scale(1.06)}.gal-arrow.prev{left:calc(50% - 64px)}.gal-arrow.next{right:calc(50% - 64px)}.stage{margin-bottom:3.2rem}}
 </style>
 <section class="gal" id="collection" aria-roledescription="carousel" aria-label="The collection">
-  <div class="gal-head"><span class="eyebrow">The collection</span><h2>Six works, made by hand</h2></div>
+  <div class="gal-head"><h2>The collection</h2></div>
   <div class="stage" id="stage" tabindex="0" aria-label="Use the arrows to turn through the artworks">
     <div class="ring" id="ring"></div>
     <button class="gal-arrow prev" id="galPrev" aria-label="Previous artwork">&#8249;</button>
@@ -140,10 +133,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .bagbtn b{background:var(--gold);color:#140f02;border-radius:3px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.8rem;letter-spacing:0}
 @media(max-width:600px){.snav a.hide-s{display:none}}
 </style>
-<nav class="snav" aria-label="Sections">
-  <a href="#collection" class="hide-s">Collection</a><a href="#shirts">Shirts</a><a href="#prints">Prints</a><a href="#bundles" class="hide-s">Bundles</a><a href="#how">How it works</a><a href="#about" class="hide-s">About</a><a href="#faq" class="hide-s">Questions</a>
-  <button class="bagbtn" id="openBag" aria-label="Open your bag">Bag <b id="bagCount">0</b></button>
-</nav>
+
 
 <style>
 .container{max-width:1100px;margin:0 auto;padding:2.2rem 1.5rem 4rem}
@@ -178,12 +168,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <section id="shirts">
   <div class="sec-head"><h2 class="sec-title">The shirts</h2></div>
-  <p class="sec-sub">Six designs, each on a black or white shirt in a men's or women's fit. Tap a shirt to read about it, choose your colour, fit and size, and add it to your bag.</p>
+  <p class="sec-sub">Black or white, men's or women's, S to 2XL. $40 each.</p>
   <div class="grid" id="grid"></div>
-  <p class="small" style="margin-top:1rem">These are photos of our real shirts. For the Good Shepherd, the Cross and the Theotokos, the print has been placed onto the photo from the original design, and the Good Shepherd shirt was edited from black to white. The new Coptic cross on the chest was added to the photos the same way. The print looks smaller laid flat and fills out when the shirt is worn.</p>
+  <p class="small after">The photos are of our real shirts. On most, the print was placed onto the photo from the original design.</p>
 </section>
 
-<div class="sec-div"><i></i></div>
 
 <style>
 .card .pic.art{aspect-ratio:1000/1250}
@@ -194,11 +183,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <section id="prints">
   <div class="sec-head"><h2 class="sec-title">Art prints</h2></div>
-  <p class="sec-sub">Prints of the original artworks in full colour, all A3, printed to order and posted to you.</p>
+  <p class="sec-sub">The original artworks in full colour. A3, unframed, $30 each.</p>
   <div class="grid" id="printGrid"></div>
 </section>
 
-<div class="sec-div"><i></i></div>
 
 <style>
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
@@ -210,17 +198,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 @media(max-width:640px){.tiers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="bundles">
-  <div class="sec-head"><h2 class="sec-title">Bundle and save</h2></div>
-  <p class="sec-sub">Mix any designs and sizes. The bundle price is applied in your bag automatically.</p>
+  <div class="sec-head"><h2 class="sec-title">Bundles</h2></div>
+  <p class="sec-sub">Mix any designs and sizes. Your bag works out the best price for you.</p>
   <div class="tiers">
-    <div class="tier"><div class="n">One shirt</div><div class="p">$40</div><div>Any design, any size</div></div>
-    <div class="tier"><div class="n">Two shirts</div><div class="p">$75</div><div>You save $5</div></div>
-    <div class="tier best"><div class="n">Three shirts</div><div class="p">$105</div><div>You save $15</div></div>
-    <div class="tier"><div class="n">Four shirts</div><div class="p">$135</div><div>You save $25. Buying more? You always get the best mix of these deals</div></div>
+    <div class="tier"><div class="n">1 shirt</div><div class="p">$40</div><div>Any design</div></div>
+    <div class="tier"><div class="n">2 shirts</div><div class="p">$75</div><div>You save $5</div></div>
+    <div class="tier best"><div class="n">3 shirts</div><div class="p">$105</div><div>You save $15</div></div>
+    <div class="tier"><div class="n">4 shirts</div><div class="p">$135</div><div>You save $25</div></div>
   </div>
 </section>
 
-<div class="sec-div"><i></i></div>
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -234,18 +221,14 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <section id="how">
   <div class="sec-head"><h2 class="sec-title">How it works</h2></div>
-  <div class="steps">
-    <div class="step"><div class="num">i</div><h3>Choose your shirt</h3><p>Pick your designs and sizes, and choose standard or fast delivery.</p></div>
-    <div class="step"><div class="num">ii</div><h3>It's printed for you</h3><p>Once your order is paid, your shirt is sent to print. Nothing sits in a warehouse.</p></div>
-    <div class="step"><div class="num">iii</div><h3>It comes to you</h3><p id="etaText">The printer posts it straight to your door, usually within about two weeks.</p></div>
-  </div>
-  <div class="deliv">
-    <div><h3>Posted anywhere in Australia</h3><p id="postLine">Postage is a flat $12 per order, however many shirts are in it.</p></div>
-    <div><h3>Need it sooner?</h3><p id="fastLine">Fast delivery is sent express and usually arrives about a week sooner.</p></div>
-  </div>
+  <ol class="steps">
+    <li><b>Choose</b><span>Pick your designs, sizes and delivery.</span></li>
+    <li><b>Printed</b><span>Your order goes to print once it's paid.</span></li>
+    <li><b>Posted</b><span id="etaText"></span></li>
+  </ol>
+  <p class="small after"><span id="postLine"></span> <span id="fastLine"></span></p>
 </section>
 
-<div class="sec-div"><i></i></div>
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2rem;align-items:center}
@@ -265,7 +248,6 @@ button{font:inherit;cursor:pointer;color:inherit}
   </div>
 </section>
 
-<div class="sec-div"><i></i></div>
 
 <style>
 #faq details{border-bottom:1px solid var(--br);padding:.6rem 0}
@@ -399,8 +381,8 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
           <label class="opt"><input type="radio" name="dl" id="dlFast" value="EX"><span>Fast delivery<small id="fastSmall">Sent express, usually about a week sooner</small></span></label>
         </fieldset>
         <p class="small" id="payNote" style="margin-top:.8rem"></p>
-        <label class="fld">Your name<input id="cName" autocomplete="name"></label>
-        <label class="fld">Phone or email, so I can message you<input id="cContact" autocomplete="tel"></label>
+        <div id="who" hidden><label class="fld">Your name<input id="cName" autocomplete="name"></label>
+        <label class="fld">Phone or email, so I can message you<input id="cContact" autocomplete="tel"></label></div>
       </div>
       <div id="orderBox">
         <strong>Your order request</strong>
@@ -429,6 +411,7 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
 </dialog>
 
 <script>
+const IMG=p=>(window.IMGS&&IMGS[p])||p;
 {
 /* ============ SHOP SETTINGS: edit these ============ */
 const CONFIG = {
@@ -490,7 +473,7 @@ const PH={
 const CAP={2:"Our black shirt, men's fit, edited to white with this print placed on.",1:"Photo of the real shirt, men's fit.",0:"Our real shirt, men's fit, with this print placed onto the photo from the original design.",d:"Drawn preview, with the print shown at its real size on the shirt."};
 function shots(p,col,fit){
   const h=fit==="m"&&PH[p.slug+"-"+col]||{};
-  const r=["back","front"].map(k=>({k,label:k==="back"?"Back":"Front",src:`img/${h[k]?h[k][0]:p.slug+"-"+col+"-"+fit+"-"+k}.webp`,cap:CAP[h[k]?h[k][1]:"d"]}));
+  const r=["back","front"].map(k=>({k,label:k==="back"?"Back":"Front",src:IMG(`img/${h[k]?h[k][0]:p.slug+"-"+col+"-"+fit+"-"+k}.webp`),cap:CAP[h[k]?h[k][1]:"d"]}));
   return r;
 }
 const PR=[
@@ -523,41 +506,21 @@ $("postLine").textContent=`Postage is a flat ${money(CONFIG.postage)} per order,
 $("fastLine").textContent=`Fast delivery is ${money(CONFIG.express)} per order. It's sent express and usually arrives about a week sooner.`;
 $("etaText").textContent=`The printer posts it straight to your door, ${CONFIG.eta}.`;
 $("etaFaq").textContent=`Your order is sent to print once it's paid, and it ${CONFIG.eta.replace(/^usually/,"usually arrives")}. I'll message you if anything holds it up.`;
-$("printFrom").textContent=money(Math.min(...Object.values(CONFIG.printPrices)));
 const contactBits=[];
 if(CONFIG.email) contactBits.push(`email <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
 $("contactText").innerHTML=contactBits.length?"Questions? Message me on "+contactBits.join(" or ")+".":"Questions? Message me any time.";
 if(CONFIG.email) $("contactText").innerHTML=`Questions? Email me at <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.`;
 
 /* cards */
-$("grid").innerHTML=P.map(p=>`
- <article class="card">
-  <div class="pic" data-open="${p.id}" data-k="s">
-   <img class="b" src="${shots(p,p.def,"m")[0].src}" alt="${COLS[p.def]} shirt with the ${esc(p.name)} print on the back" loading="lazy">
-   <img class="f" src="${shots(p,p.def,"m")[1].src}" alt="" loading="lazy">
-  </div>
-  <div class="body">
-   <h3>${esc(p.name)}</h3>
-   <div class="meta">${esc(p.style)}, black or white, men's and women's fits</div>
-   <div class="row"><span class="price">$40</span><button class="btn" data-open="${p.id}" data-k="s">Choose size</button></div>
-  </div>
- </article>`).join("");
-$("printGrid").innerHTML=PR.map(p=>`
- <article class="card">
-  <div class="pic art" data-open="${p.id}" data-k="p"><img src="img/${p.slug}.webp" alt="Art print of the ${esc(p.name)} ${esc(p.style.toLowerCase())}" loading="lazy"></div>
-  <div class="body">
-   <h3>${esc(p.name)}</h3>
-   <div class="meta">${esc(p.style)}, A3 print</div>
-   <div class="row"><span class="price">${money(CONFIG.printPrices.A3)}</span><button class="btn" data-open="${p.id}" data-k="p">Choose size</button></div>
-  </div>
- </article>`).join("");
+$("grid").innerHTML=P.map(p=>`<button class="card" data-open="${p.id}" data-k="s"><span class="pic"><img class="b" src="${shots(p,p.def,"m")[0].src}" alt="${COLS[p.def]} shirt with the ${esc(p.name)} print on the back" loading="lazy"></span><span class="cap"><b>${esc(p.name)}</b><i>$40</i></span></button>`).join("");
+$("printGrid").innerHTML=PR.map(p=>`<button class="card" data-open="${p.id}" data-k="p"><span class="pic art"><img src="${IMG(`img/${p.slug}.webp`)}" alt="Art print of the ${esc(p.name)} ${esc(p.style.toLowerCase())}" loading="lazy"></span><span class="cap"><b>${esc(p.name)}</b><i>${money(CONFIG.printPrices.A3)}</i></span></button>`).join("");
 
 /* product dialog */
 let cur=null,curK="s",curSize=null,curFit="m",curCol="b",curSide="back";
 const pd=$("pdlg");
 function showSide(side){
   curSide=side;
-  if(curK==="p"){$("pdImg").src=`img/${cur.slug}.webp`;$("pdImg").alt=`Art print of the ${cur.name}`;$("pdCap").textContent="";return}
+  if(curK==="p"){$("pdImg").src=IMG(`img/${cur.slug}.webp`);$("pdImg").alt=`Art print of the ${cur.name}`;$("pdCap").textContent="";return}
   const list=shots(cur,curCol,curFit),x=list.find(v=>v.k===side)||list[0];curSide=x.k;
   $("pdImg").src=x.src;$("pdCap").textContent=x.cap;
   $("pdImg").alt=`${x.k==="front"?"Front":"Back"} of the ${COLS[curCol].toLowerCase()} ${FITS[curFit].toLowerCase()} ${cur.name} shirt`;
@@ -622,7 +585,7 @@ const label=x=>{const p=findP(x.k,x.id);return x.k==="p"?`${p.name} print (${p.s
 function render(){
   const n=count(),ns=shirtsN();$("bagCount").textContent=n;
   $("items").innerHTML=n?bag.map((x,i)=>{const p=findP(x.k,x.id);return `
-   <div class="it"><img src="img/${x.k==="p"?p.slug:shots(p,x.col,x.fit)[0].src.slice(4,-5)}.webp" alt="">
+   <div class="it"><img src="${x.k==="p"?IMG(`img/${p.slug}.webp`):shots(p,x.col,x.fit)[0].src}" alt="">
     <div><strong>${esc(p.name)}</strong><div class="small">${x.k==="p"?esc(p.style)+" print, "+esc(x.size):esc(COLS[x.col])+", "+esc(FITS[x.fit].toLowerCase())+" fit, size "+esc(x.size)}</div></div>
     <div class="q"><button data-dec="${i}" aria-label="One less">−</button><span>${x.q}</span><button data-inc="${i}" aria-label="One more">+</button></div>
    </div>`}).join(""):`<div class="empty">Your bag is empty. Choose a shirt or a print to begin.</div>`;
@@ -638,7 +601,7 @@ function render(){
   $("payNote").textContent=link==="embed"?"You'll pay securely by card, Apple Pay or Google Pay, right here. Add your postal address at checkout.":
     link?`You'll pay securely by card, Apple Pay or Google Pay. At checkout, choose ${shipName()} and enter your address so it matches your order.`:
     "Once I confirm your order I'll send you PayID details. Your order is sent to print as soon as it's paid.";
-  $("checkout").disabled=!n;$("checkout").style.opacity=n?1:.5;
+  $("who").hidden=embedOn()||!!link;$("checkout").disabled=!n;$("checkout").style.opacity=n?1:.5;
   $("checkout").textContent=link?"Pay "+money(price+post)+" securely":"Send order request";
   $("ckNote").textContent="";
   $("orderBox").style.display="none";
@@ -666,6 +629,7 @@ let embedded=null;
 function closePay(){if(embedded){try{embedded.destroy()}catch(e){}embedded=null}const pb=$("payBox");pb.classList.remove("on");pb.innerHTML=""}
 function loadStripe(){return window.Stripe?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://js.stripe.com/v3/";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 async function payHere(){
+  if(window.PREVIEW){$("ckNote").textContent="This is only a preview, so payment is switched off here.";return true}
   const btn=$("checkout");btn.disabled=true;const was=btn.textContent;btn.textContent="Opening secure checkout…";
   try{
     const r=await fetch(CONFIG.checkoutApi.replace(/\/$/,"")+"/session",{method:"POST",headers:{"Content-Type":"application/json"},
@@ -687,7 +651,6 @@ async function payHere(){
 $("checkout").onclick=async()=>{
   const n=count();if(!n)return;
   if(embedOn()){
-    if(!$("cName").value.trim()||!$("cContact").value.trim()){$("ckNote").textContent="Please add your name and a way to message you, so I can sort out your order.";$("cName").focus();return}
     $("ckNote").textContent="";
     if(await payHere())return;
     const msg=$("ckNote").textContent;CONFIG.checkoutApi="";render();$("ckNote").textContent=msg;return;
@@ -721,7 +684,7 @@ render();
     {img:"img/art-golgotha.webp",name:"The Road to Golgotha",cap:"Christ carries His cross up the red mountain as the storm closes in around Him.",s:"GOL",p:"PGO"}
   ];
   const ring=$("ring"),dots=$("galDots"),n=GAL.length;let cur=0;
-  ring.innerHTML=GAL.map((g,i)=>`<figure class="gcard" data-i="${i}"><img src="${g.img}" alt="${esc(g.name)} by S.R." loading="${i<2?"eager":"lazy"}" draggable="false"></figure>`).join("");
+  ring.innerHTML=GAL.map((g,i)=>`<figure class="gcard" data-i="${i}"><img src="${IMG(g.img)}" alt="${esc(g.name)} by S.R." loading="${i<2?"eager":"lazy"}" draggable="false"></figure>`).join("");
   dots.innerHTML=GAL.map((g,i)=>`<button data-i="${i}" aria-label="Show ${esc(g.name)}"></button>`).join("");
   const cards=[...ring.children],dotEls=[...dots.children];
   const pos=new Array(n).fill(null);
@@ -783,64 +746,66 @@ bagDlg.addEventListener("close",closePay);
 }
 </script>
 
-<style id="rich">
-/* Richer colour: warm blacks, metallic gold, a touch of icon red and lapis */
-:root{--bg:#0b0906;--bg2:#15110a;--bg3:#1c160d;--br:#33291a;--tx:#efe5cd;--mu:#c2b087;--red:#8f2a20;--lapis:#1d3557;
- --metal:linear-gradient(120deg,#fbe9ad 0%,#e3c26b 28%,#b98d34 52%,#f3d98e 74%,#c99a3e 100%);
- --metalbtn:linear-gradient(180deg,#f4dc90 0%,#d9b45a 45%,#b48a32 100%)}
-body{background:
- radial-gradient(70% 55% at 85% 8%,rgba(143,42,32,.07),transparent 70%),
- radial-gradient(60% 50% at 8% 60%,rgba(29,53,87,.20),transparent 70%),
- radial-gradient(130% 90% at 50% -15%,rgba(214,176,90,.16),transparent 55%),
- radial-gradient(120% 75% at 50% 116%,rgba(170,128,40,.14),transparent 55%),var(--bg);background-attachment:fixed}
-/* metallic gold headings */
-.hero h1,.gal-head h2,.gal-info h3,.sec-title,.card h3,.tier .p,.card .price,.step .num,footer .f1,.pd h3,.topline .t1{
- background:var(--metal);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
-.hero p::first-letter{color:#f0cf74}
-/* top bar and sticky nav */
-.topbar{background:linear-gradient(90deg,rgba(143,42,32,.09),rgba(11,9,6,.95) 30%,rgba(11,9,6,.95) 70%,rgba(29,53,87,.28));border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,#b98d34,transparent) 1}
-.snav{background:rgba(11,9,6,.82);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(214,176,90,.55),transparent) 1}
-.snav a:hover{background:rgba(214,176,90,.1)}
-/* hero */
-.hero{background:radial-gradient(ellipse 50% 80% at 72% 45%,rgba(214,176,90,.22),transparent 65%),radial-gradient(ellipse 45% 70% at 15% 40%,rgba(143,42,32,.08),transparent 70%),linear-gradient(180deg,#100c07,var(--bg));border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(214,176,90,.5),transparent) 1}
-.pair img{border-color:rgba(214,176,90,.55);box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 50px rgba(214,176,90,.14)}
-.chips span{background:linear-gradient(180deg,rgba(214,176,90,.12),rgba(214,176,90,.03));border-color:rgba(214,176,90,.35)}
-/* buttons */
-.btn{border-color:rgba(214,176,90,.6);transition:background .25s,color .25s,box-shadow .25s,transform .25s}
-.btn:hover{background:rgba(214,176,90,.12);color:#fbe9ad;box-shadow:0 0 22px rgba(214,176,90,.22)}
-.btn.solid,.gal-dots button.on,.bagbtn b,.tabs button[aria-pressed=true],.sizes button[aria-pressed=true]{background:var(--metalbtn);border-color:#e3c26b;color:#1a1204}
-.btn.solid{box-shadow:0 6px 22px rgba(214,176,90,.28),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn.solid:hover{background:var(--metalbtn);filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 30px rgba(214,176,90,.4),inset 0 1px 0 rgba(255,255,255,.35)}
-.gal-arrow{background:rgba(11,9,6,.7);border-color:rgba(214,176,90,.6);backdrop-filter:blur(6px)}
-.gal-arrow:hover{background:var(--metalbtn);color:#1a1204;box-shadow:0 0 26px rgba(214,176,90,.4)}
-/* collection */
-.gal{background:radial-gradient(ellipse 50% 58% at 50% 46%,rgba(214,176,90,.22),transparent 70%),radial-gradient(ellipse 35% 45% at 20% 50%,rgba(29,53,87,.25),transparent 70%),radial-gradient(ellipse 35% 45% at 80% 50%,rgba(143,42,32,.2),transparent 70%)}
-/* section panels */
-.container>section{background:
- radial-gradient(90% 60% at 0% 0%,rgba(214,176,90,.12),transparent 60%),
- linear-gradient(180deg,#1a140b,#110d08 75%);
- border:1px solid rgba(214,176,90,.2);border-top:1px solid rgba(214,176,90,.55);
- box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,231,160,.08)}
-.container>section::before{opacity:.06}
-.sec-sub{color:var(--mu)}
-/* cards */
-.card,.tier,.step{background:linear-gradient(180deg,#1f180e,#150f08);border-color:rgba(214,176,90,.18)}
-.card:hover{border-color:rgba(214,176,90,.6);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 34px rgba(214,176,90,.16)}
-.card .pic{background:radial-gradient(circle at 50% 42%,#3a2a14,#140e07 72%)}
-.tier{border-left:3px solid #b98d34}
-.tier.best{border-color:rgba(214,176,90,.6);border-left-color:#f3d98e;box-shadow:0 0 36px rgba(214,176,90,.18);background:linear-gradient(180deg,#2a1f10,#17110a)}
-.deliv div{border-top-color:rgba(214,176,90,.45)}
-.about img{border-color:rgba(214,176,90,.55);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 40px rgba(214,176,90,.12)}
-#faq details{border-bottom-color:rgba(214,176,90,.16)}
-#faq summary{color:#ecd18a}
-#faq details[open] summary{color:#fbe9ad}
-.sec-div i{background:var(--metalbtn);opacity:1}
-/* footer */
-footer{background:linear-gradient(180deg,#0b0906,#080604);border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(214,176,90,.55),transparent) 1}
-.fqr{margin:1.4rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.55rem;width:100%}
-.fqr img{width:132px;height:132px;border-radius:10px;display:block;box-shadow:0 0 0 1px #c99a3e,0 0 26px rgba(214,176,90,.18)}
-.fqr figcaption{color:var(--mu);font-size:.95rem;font-style:italic}
-@media(min-width:900px){#grid,#printGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+<style id="simple">
+/* one calm background, one gold, plenty of space */
+:root{--bg:#141210;--bg2:#1c1a17;--bg3:#24211d;--br:#34302a;--tx:#ece6d9;--mu:#aaa292;--gold:#d8b468;--gl:#d8b468;--gd:#6f5d38}
+body{background:var(--bg)}body::before{display:none}
+h1,h2,h3{text-wrap:balance}
+.btn{border-width:1px;border-radius:6px;border-color:var(--gd);transition:background .2s}.btn:hover{background:var(--bg3);color:var(--gl)}.btn.solid,.btn.solid:hover{color:#1a1408;border-color:var(--gold)}.btn.solid{background:var(--gold)}.btn.solid:hover{background:#e6c67f}
+.snav{justify-content:flex-start;gap:.3rem 1.4rem;padding:.7rem max(1.5rem,calc((100% - 1100px)/2));background:rgba(20,18,16,.94);border-bottom:1px solid var(--br)}
+.snav a{font-size:1.02rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--tx);padding:.5rem 0}.snav a:hover{background:none;color:var(--gl)}
+.snav .brand{font-family:var(--disp);font-weight:700;font-size:1.4rem;color:var(--gl);margin-right:auto}
+.bagbtn{margin:0;border:1px solid var(--gd);border-radius:6px;font-size:1.02rem;letter-spacing:0;text-transform:none}.bagbtn b{background:var(--gold);border-radius:11px}
+.hero{background:none;border:0;padding:4.5rem 1.5rem 3.5rem}.hero-in{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:4rem}
+.hero h1{text-shadow:none;font-weight:600}.hero p{font-size:1.2rem;line-height:1.6;max-width:26em;margin-bottom:1.8rem}.hero p::first-letter{all:unset}
+.lampsvg{width:58px}
+.pair{aspect-ratio:auto}.pair img,.pair img:last-child{position:static;width:100%;border:0;border-radius:10px;box-shadow:none;aspect-ratio:1/1;object-fit:cover;object-position:50% 20%}
+.gal{background:none;padding:2.5rem 0 3rem}.gal-head h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600}
+.stage{height:clamp(370px,50vw,540px)}
+.gcard img{border:0;-webkit-box-reflect:unset;box-shadow:0 14px 34px rgba(0,0,0,.4)}.gcard.on img{border:0;box-shadow:0 18px 44px rgba(0,0,0,.5);animation:none}
+.gal-arrow{background:var(--bg2);border-color:var(--br)}.gal-info{min-height:8.5rem;margin-top:.5rem}.gal-info h3{font-size:1.7rem}
+.container{padding-top:1rem;max-width:1148px}.container>section{overflow:visible;background:none;border:0;border-top:1px solid var(--br);border-radius:0;box-shadow:none;padding:3.4rem 0;margin:0}.container>section::before,.container>section::after{display:none}
+.sec-head{display:block;padding:0;margin:0 0 .3rem;border:0;background:none}.sec-head::before,.sec-head::after{display:none}
+.sec-title{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:600;color:var(--gl)}.sec-sub{color:var(--mu);font-style:normal;margin:0 0 1.8rem}
+.small,.note,.shotcap{font-style:normal}.after{margin-top:1.8rem;max-width:62ch}
+#grid,#printGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem 1.6rem}
+.card,.card:hover{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;padding:0;border:0;background:none;box-shadow:none;transform:none;text-align:left;overflow:visible}
+.card .pic{display:block;aspect-ratio:1/1;overflow:hidden;border-radius:10px;background:var(--bg2)}.card .pic.art{aspect-ratio:4/5}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .5s cubic-bezier(.22,1,.36,1)}.card:hover .pic img{transform:scale(1.035)}
+.cap{display:flex;justify-content:space-between;gap:.8rem;padding:.75rem .1rem 0}.cap b{font-family:var(--disp);font-weight:600;font-size:1.4rem;line-height:1.2;color:var(--gl)}.cap i{font-style:normal;color:var(--mu);font-size:1.1rem;font-variant-numeric:lining-nums}
+.tiers{gap:0;border:0}.tier,.tier.best{background:none;border:0;border-left:1px solid var(--br);border-radius:0;box-shadow:none;padding:.2rem 1.4rem}.tier:first-child{border-left:0;padding-left:0}.tier .n{font-style:normal}.tier .p{font-weight:600;font-size:2.6rem;font-variant-numeric:lining-nums}.tier div:last-child{color:var(--mu)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin-top:1.4rem}.steps b{display:block;font-family:var(--disp);font-weight:600;font-size:1.5rem;color:var(--gl)}
+.about{gap:3rem;margin-top:1.4rem}.about img{border:0;box-shadow:none}
+#faq details{border-bottom:1px solid var(--br)}#faq summary{font-family:inherit;font-weight:400;font-size:1.12rem;color:var(--tx);list-style:none;gap:1rem}#faq summary::-webkit-details-marker{display:none}#faq summary::after{content:"+";margin-left:auto;color:var(--gl);font-size:1.4rem}#faq details[open] summary::after{content:"\2212"}#faq details p{color:var(--mu)}
+footer{background:none;padding:2.6rem 1.5rem 3rem}footer .f1{font-weight:600}
+.fqr{margin:1.4rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.5rem}.fqr img{width:104px;height:104px;border-radius:8px}.fqr figcaption{font-size:.95rem}
+dialog{border-color:var(--br);background:var(--bg2)}.pd .imgs{background:none}.pd h3,#bag .hd h3{font-weight:600}
+.sizes button,.tabs button{border-radius:6px;border-color:var(--br);background:var(--bg3);color:var(--tx)}.sizes button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.sg{border-color:var(--br)}.sgt th,.sgt td{border-top-color:var(--br)}
+/* liquid glass buttons: clear body, bright rim, light that slides across */
+.btn,.bagbtn,.gal-arrow,.sizes button,.tabs button,.x,#bag .cl,.it .q button{
+ --rim:rgba(255,244,214,.55);--body:rgba(255,246,224,.075);
+ position:relative;isolation:isolate;border:0;border-radius:999px;color:var(--tx);
+ background:radial-gradient(120% 90% at 50% -25%,rgba(255,255,255,.26),transparent 60%),radial-gradient(90% 60% at 50% 125%,rgba(255,240,205,.14),transparent 65%),var(--body);
+ -webkit-backdrop-filter:blur(9px) saturate(1.7) brightness(1.08);backdrop-filter:blur(9px) saturate(1.7) brightness(1.08);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 1.2px 1.4px 1px -.6px var(--rim),inset -1.2px -1.4px 1px -.6px rgba(255,244,214,.34),inset 0 -7px 12px -8px rgba(255,255,255,.2),0 6px 18px rgba(0,0,0,.32);
+ transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .25s,box-shadow .25s}
+.x,.gal-arrow{position:absolute}
+.btn{min-height:50px;padding:0 1.6rem;letter-spacing:.01em}.bagbtn{padding:0 .75rem 0 1.1rem}.sizes button{padding:0 1.1rem}.tabs button{padding:0 1.2rem}
+.btn:hover,.bagbtn:hover,.sizes button:hover,.tabs button:hover,.x:hover,#bag .cl:hover,.it .q button:hover{filter:brightness(1.18);transform:scale(1.03);color:var(--tx)}
+.btn:active,.bagbtn:active,.sizes button:active,.tabs button:active,.x:active,#bag .cl:active,.it .q button:active{transform:scale(.955);filter:brightness(1.3);transition-duration:.09s}
+.gal-arrow,.gal-arrow:hover{color:var(--tx)}.gal-arrow:hover{filter:brightness(1.25);background:radial-gradient(120% 90% at 50% -25%,rgba(255,255,255,.3),transparent 60%),var(--body)}
+/* gold tinted glass for the main action and anything selected */
+.btn.solid,.btn.solid:hover,.sizes button[aria-pressed=true],.tabs button[aria-pressed=true]{--rim:rgba(255,255,255,.95);color:#1c1404;
+ background:radial-gradient(120% 85% at 50% -25%,rgba(255,255,255,.75),transparent 58%),radial-gradient(90% 60% at 50% 125%,rgba(255,238,190,.65),transparent 65%),rgba(220,180,98,.9)}
+.btn:disabled{filter:none;transform:none}
+.bagbtn b{box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+@media(prefers-reduced-motion:reduce){.btn,.bagbtn,.gal-arrow,.sizes button,.tabs button,.x,#bag .cl,.it .q button{transition:none}}
+@media(prefers-reduced-transparency:reduce){.btn,.bagbtn,.gal-arrow,.sizes button,.tabs button,.x,#bag .cl,.it .q button{--body:#332e26;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:780px){.hero{padding:2.4rem 1.2rem 1.5rem}.hero-in{grid-template-columns:minmax(0,1fr);gap:1.8rem}.container{padding:0 1.2rem 2rem}.container>section{padding:2.6rem 0}
+ #grid,#printGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem .9rem}.cap b{font-size:1.2rem}.cap i{font-size:1rem}
+ .tiers{grid-template-columns:minmax(0,1fr)}.tier,.tier.best,.tier:first-child{display:grid;grid-template-columns:5.5rem 5rem 1fr;align-items:center;border:0;border-top:1px solid var(--br);padding:.7rem 0}.tier .p{font-size:1.7rem;margin:0}.tier div:last-child{text-align:right}
+ .steps,.about{grid-template-columns:minmax(0,1fr)}.snav{gap:.2rem 1rem;padding:.55rem 1.2rem;flex-wrap:nowrap}.snav .brand{font-size:1.16rem;white-space:nowrap}.snav a{font-size:.98rem}.bagbtn{padding:0 .6rem}}
 </style>
 </body>
 </html>
