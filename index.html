@@ -79,7 +79,7 @@ button{font:inherit;cursor:pointer;color:inherit}
       <div class="cta"><a class="btn solid" href="#shirts">Choose your shirt</a><a class="btn" href="#prints">Art prints</a></div>
     </div>
     <div class="pair" aria-hidden="true">
-      <img src="img/photo-good-shepherd-white-worn.webp" alt="White shirt with the Good Shepherd print, worn, seen from behind">
+      <img src="img/photo-good-shepherd-white-v2.webp" alt="White shirt with the Good Shepherd print, worn, seen from behind">
       <img src="img/photo-crucifixion-back.webp" alt="Black shirt with the Crucifixion print, worn, seen from behind">
     </div>
   </div>
@@ -117,7 +117,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 @media(max-width:640px){.gal-arrow{width:44px;height:44px;font-size:1.4rem;top:auto;bottom:-8px;transform:none}.gal-arrow:hover{transform:scale(1.06)}.gal-arrow.prev{left:calc(50% - 64px)}.gal-arrow.next{right:calc(50% - 64px)}.stage{margin-bottom:3.2rem}}
 </style>
 <section class="gal" id="collection" aria-roledescription="carousel" aria-label="The collection">
-  <div class="gal-head"><span class="eyebrow">The collection</span><h2>Four works, made by hand</h2></div>
+  <div class="gal-head"><span class="eyebrow">The collection</span><h2>Six works, made by hand</h2></div>
   <div class="stage" id="stage" tabindex="0" aria-label="Use the arrows to turn through the artworks">
     <div class="ring" id="ring"></div>
     <button class="gal-arrow prev" id="galPrev" aria-label="Previous artwork">&#8249;</button>
@@ -178,7 +178,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <section id="shirts">
   <div class="sec-head"><h2 class="sec-title">The shirts</h2></div>
-  <p class="sec-sub">Four designs, each on a black or white shirt in a men's or women's fit. Tap a shirt to read about it, choose your colour, fit and size, and add it to your bag.</p>
+  <p class="sec-sub">Six designs, each on a black or white shirt in a men's or women's fit. Tap a shirt to read about it, choose your colour, fit and size, and add it to your bag.</p>
   <div class="grid" id="grid"></div>
   <p class="small" style="margin-top:1rem">These are photos of our real shirts. For the Good Shepherd, the Cross and the Theotokos, the print has been placed onto the photo from the original design, and the Good Shepherd shirt was edited from black to white. The new Coptic cross on the chest was added to the photos the same way. The print looks smaller laid flat and fills out when the shirt is worn.</p>
 </section>
@@ -459,20 +459,28 @@ const SG={m:{S:[46,71],M:[51,74],L:[56,76],XL:[61,79],"2XL":[66,81]},
           w:{S:[43,63],M:[48,66],L:[53,69],XL:[58,71],"2XL":[63.5,75]}};
 const sgTable=(fit,on,cap)=>`<table class="sgt">${cap?`<caption>${cap}</caption>`:""}<thead><tr><th scope="col">Size</th><th scope="col">Chest width</th><th scope="col">Length</th></tr></thead><tbody>${Object.entries(SG[fit]).map(([k,v])=>`<tr${k===on?' class="on"':""}><th scope="row">${k}</th><td>${v[0]} cm</td><td>${v[1]} cm</td></tr>`).join("")}</tbody></table>`;
 const P=[
- {id:"GSW",slug:"good-shepherd",name:"Good Shepherd",style:"Woodcut",def:"w",
+ {id:"GSW",slug:"good-shepherd-v2",name:"Good Shepherd",style:"Woodcut",def:"w",
   text:"From my Coptic icon of Christ the Good Shepherd, cut here like a woodblock print. He kneels to gather the lost lamb while the flock grazes behind Him, and an angel brings down the shepherd's crook. The Coptic title above reads Ⲡⲓⲙⲁⲛⲉⲥⲱⲟⲩ ⲉⲑⲛⲁⲛⲉϥ, the Good Shepherd."},
  {id:"CRS",slug:"cross",name:"The Cross",style:"One colour print",def:"b",
   text:"Christ walks toward the cross through the water, His back to us, as the light of the cross breaks over Him, with the beams of the cross carved in wood grain."},
  {id:"THE",slug:"theotokos",name:"Theotokos",style:"One colour print",def:"b",
   text:"The Theotokos with her eyes lowered, holding a white dove in her hand, her halo glowing behind her."},
  {id:"CRU",slug:"crucifixion",name:"Crucifixion",style:"One colour print",def:"b",
-  text:"Christ crucified beneath the title INRI, between two crosses, as the storm breaks over Golgotha. Framed by a wooden arch with light pouring around it, engraved in fine lines."}
+  text:"Christ crucified beneath the title INRI, between two crosses, as the storm breaks over Golgotha. Framed by a wooden arch with light pouring around it, engraved in fine lines."},
+ {id:"MAR",slug:"saint-mary",name:"Saint Mary",style:"Icon print",def:"b",
+  text:"From my icon of Saint Mary. She stands above the dome of a church with her hands open, a white dove over her and light pouring down around her in fine rays. The Coptic title on either side of her halo reads Ϯⲁⲅⲓⲁ Ⲙⲁⲣⲓⲁ, Saint Mary."},
+ {id:"GOL",slug:"golgotha",name:"The Road to Golgotha",style:"Icon print",def:"b",
+  text:"From my icon of Christ carrying His cross up the mountain to Golgotha. The storm bends across the sky in great curved shapes, and a skull hangs from the foot of the cross. The Coptic letters ⲒⲎⲤ ⲠⲬⲤ are the short form of Jesus Christ."}
 ];
 /* photos of the shirts: real = photographed as is, else the print was placed onto the photo.
    Anything without a photo falls back to the drawn preview, which shows the print at its real size. */
 const PH={
- "good-shepherd-w":{back:["photo-good-shepherd-white-worn",2],front:["photo-white-front",2]},
- "good-shepherd-b":{back:["photo-good-shepherd-black-back",0],front:["photo-black-front",0]},
+ "good-shepherd-v2-w":{back:["photo-good-shepherd-white-v2",2],front:["photo-white-front",2]},
+ "saint-mary-w":{back:["photo-saint-mary-white-v2",2],front:["photo-white-front",2]},
+ "saint-mary-b":{back:["photo-saint-mary-back-v2",0],front:["photo-black-front",0]},
+ "golgotha-w":{back:["photo-golgotha-white-v2",2],front:["photo-white-front",2]},
+ "golgotha-b":{back:["photo-golgotha-back-v2",0],front:["photo-black-front",0]},
+ "good-shepherd-v2-b":{back:["photo-good-shepherd-back-v2",0],front:["photo-black-front",0]},
  "cross-w":{back:["photo-cross-white-worn",2],front:["photo-white-front",2]},
  "theotokos-w":{back:["photo-theotokos-white-worn",2],front:["photo-white-front",2]},
  "crucifixion-w":{back:["photo-crucifixion-white-worn",2],front:["photo-white-front",2]},
@@ -494,7 +502,11 @@ const PR=[
  {id:"PTH",slug:"print-theotokos",name:"Theotokos",style:"Digital painting",sizes:["A3"],
   text:"The Theotokos in sorrow, eyes lowered, holding a white dove, with a golden halo and drifting light behind her."},
  {id:"PCU",slug:"print-crucifixion",name:"Crucifixion",style:"Digital painting",sizes:["A3"],
-  text:"Christ crucified beneath the title INRI, framed by a wooden arch and curtains, with lightning breaking over Golgotha."}
+  text:"Christ crucified beneath the title INRI, framed by a wooden arch and curtains, with lightning breaking over Golgotha."},
+ {id:"PMA",slug:"print-saint-mary",name:"Saint Mary",style:"Digital icon",sizes:["A3"],
+  text:"My icon of Saint Mary, written in Procreate. She stands above the dome of a church with her hands open and a white dove over her, in a beam of gold against the night sky, with her Coptic title in red."},
+ {id:"PGO",slug:"print-golgotha",name:"The Road to Golgotha",style:"Digital icon",sizes:["A3"],
+  text:"My icon of Christ carrying His cross to Golgotha, written in Procreate. He climbs the red mountain against a gold sky, with the storm closing in around Him in blue."}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -707,7 +719,9 @@ render();
     {img:"img/art-good-shepherd-digital.webp",name:"The Good Shepherd",cap:"Christ kneels to gather the lost lamb as the flock grazes behind Him, beneath the Coptic title against a golden sky.",s:"GSW",p:"PGD"},
     {img:"img/art-cross.webp",name:"The Cross",cap:"Christ walks toward the cross through the water, His back to us, as its light breaks over Him.",s:"CRS",p:"PCR"},
     {img:"img/art-theotokos.webp",name:"Theotokos",cap:"The Theotokos in sorrow, eyes lowered, holding a white dove, with a golden halo behind her.",s:"THE",p:"PTH"},
-    {img:"img/art-crucifixion.webp",name:"Crucifixion",cap:"Christ crucified beneath the title INRI, between two crosses, on the hill of Golgotha.",s:"CRU",p:"PCU"}
+    {img:"img/art-crucifixion.webp",name:"Crucifixion",cap:"Christ crucified beneath the title INRI, between two crosses, on the hill of Golgotha.",s:"CRU",p:"PCU"},
+    {img:"img/art-saint-mary.webp",name:"Saint Mary",cap:"Saint Mary stands above the dome of a church with open hands, a white dove over her in a beam of gold.",s:"MAR",p:"PMA"},
+    {img:"img/art-golgotha.webp",name:"The Road to Golgotha",cap:"Christ carries His cross up the red mountain as the storm closes in around Him.",s:"GOL",p:"PGO"}
   ];
   const ring=$("ring"),dots=$("galDots"),n=GAL.length;let cur=0;
   ring.innerHTML=GAL.map((g,i)=>`<figure class="gcard" data-i="${i}"><img src="${g.img}" alt="${esc(g.name)} by S.R." loading="${i<2?"eager":"lazy"}" draggable="false"></figure>`).join("");
@@ -829,6 +843,7 @@ footer{background:linear-gradient(180deg,#0b0906,#080604);border-top:1px solid t
 .fqr{margin:1.4rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.55rem;width:100%}
 .fqr img{width:132px;height:132px;border-radius:10px;display:block;box-shadow:0 0 0 1px #c99a3e,0 0 26px rgba(214,176,90,.18)}
 .fqr figcaption{color:var(--mu);font-size:.95rem;font-style:italic}
+@media(min-width:900px){#grid,#printGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </body>
 </html>

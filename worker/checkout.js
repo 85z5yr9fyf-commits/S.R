@@ -9,8 +9,8 @@ const ALLOWED_ORIGINS = [
 ];
 const SITE = "https://orthodoxlamp.com/";
 
-const SHIRTS = { GSW: "Good Shepherd", CRS: "The Cross", THE: "Theotokos", CRU: "Crucifixion" };
-const PRINTS = { PGD: "Good Shepherd (digital icon)", PCR: "The Cross", PTH: "Theotokos", PCU: "Crucifixion" };
+const SHIRTS = { GSW: "Good Shepherd", CRS: "The Cross", THE: "Theotokos", CRU: "Crucifixion", MAR: "Saint Mary", GOL: "The Road to Golgotha" };
+const PRINTS = { PGD: "Good Shepherd (digital icon)", PCR: "The Cross", PTH: "Theotokos", PCU: "Crucifixion", PMA: "Saint Mary", PGO: "The Road to Golgotha" };
 const COLS = { b: "black", w: "white" };
 const FITS = { m: "men's", w: "women's" };
 const SIZES = ["S", "M", "L", "XL", "2XL"];
