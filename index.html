@@ -400,7 +400,7 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
         </fieldset>
         <p class="small" id="payNote" style="margin-top:.8rem"></p>
         <label class="fld">Your name<input id="cName" autocomplete="name"></label>
-        <label class="fld">Phone or Instagram, so I can message you<input id="cContact" autocomplete="tel"></label>
+        <label class="fld">Phone or email, so I can message you<input id="cContact" autocomplete="tel"></label>
       </div>
       <div id="orderBox">
         <strong>Your order request</strong>
@@ -432,7 +432,6 @@ label.opt small{display:block;color:var(--mu);font-size:.9rem;font-style:italic}
 {
 /* ============ SHOP SETTINGS: edit these ============ */
 const CONFIG = {
-  instagram: "s.r_orthodox_lamp_",
   email: "sebazz7397@gmail.com",
   postage: 10,            // standard postage, per order
   express: 20,            // fast delivery, per order
@@ -526,10 +525,9 @@ $("etaText").textContent=`The printer posts it straight to your door, ${CONFIG.e
 $("etaFaq").textContent=`Your order is sent to print once it's paid, and it ${CONFIG.eta.replace(/^usually/,"usually arrives")}. I'll message you if anything holds it up.`;
 $("printFrom").textContent=money(Math.min(...Object.values(CONFIG.printPrices)));
 const contactBits=[];
-if(CONFIG.instagram) contactBits.push(`Instagram <a href="https://instagram.com/${encodeURIComponent(CONFIG.instagram)}">@${esc(CONFIG.instagram)}</a>`);
 if(CONFIG.email) contactBits.push(`email <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
 $("contactText").innerHTML=contactBits.length?"Questions? Message me on "+contactBits.join(" or ")+".":"Questions? Message me any time.";
-if(!CONFIG.instagram&&CONFIG.email) $("contactText").innerHTML=`Questions? Email me at <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.`;
+if(CONFIG.email) $("contactText").innerHTML=`Questions? Email me at <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>.`;
 
 /* cards */
 $("grid").innerHTML=P.map(p=>`
@@ -700,7 +698,6 @@ $("checkout").onclick=async()=>{
   $("ckNote").textContent="";
   $("orderText").textContent=orderSummary();
   const how=[];
-  if(CONFIG.instagram)how.push("send it to me on Instagram at @"+CONFIG.instagram);
   if(CONFIG.email)how.push("email it to "+CONFIG.email);
   $("sendHow").textContent="Copy your order and "+(how.length?how.join(" or "):"send it to me")+". I'll confirm it and send you payment details.";
   $("orderBox").style.display="block";
